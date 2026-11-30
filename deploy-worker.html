@@ -34,7 +34,12 @@ document.getElementById("deploy").addEventListener("click", async () => {
     await puter.fs.write("canopy-ai-worker.js", source);
     out.textContent = "Deploying worker. This can take up to 30 seconds…";
     const result = await puter.workers.create("canopy-ai", "canopy-ai-worker.js", { sandbox: false });
-    out.textContent = "Worker deployed.\n\nEndpoint: " + result.url + "\n\nKeep this page private to your setup if you like; no API token is displayed.";
+    out.textContent = "Worker deployed. Checking that it is live…";
+    await new Promise(resolve => setTimeout(resolve, 8000));
+    const health = await fetch(result.url.replace(/\\/$/, "") + "/health", { cache: "no-store" });
+    const status = await health.json();
+    if (!health.ok || !status.ok) throw new Error("Worker was created but its health check failed. Wait 30 seconds and try again.");
+    out.textContent = "Worker deployed and responding.\n\nEndpoint: " + result.url + "\n\nNext: connect Canopy to this endpoint. No API token is exposed.";
   } catch (error) {
     out.textContent = "Deployment failed: " + String(error?.message || error);
     button.disabled = false;
