@@ -20,7 +20,7 @@ router.post("/", async ({ request }) => {
   const ip = (request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
   const now = Date.now();
   const bucket = windows.get(ip);
-  if (bucket && now - bucket.start < 60_000 && bucket.count >= 12) {
+  if (bucket && now - bucket.start < 60_000 && bucket.count >= 30) {
     return json({ error: "Too many requests. Please wait a minute and try again." }, 429);
   }
   if (!bucket || now - bucket.start >= 60_000) windows.set(ip, { start: now, count: 1 });
