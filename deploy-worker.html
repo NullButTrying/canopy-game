@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deploy Canopy AI worker</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:680px;margin:48px auto;padding:0 18px;background:#07140f;color:#e9f5ee}
+h1{color:#5ef2ff}button{padding:12px 18px;border:0;background:#5ef2ff;color:#021019;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#out{white-space:pre-wrap;background:#12251d;padding:14px;border:1px solid #24473a;margin-top:18px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>Canopy shared AI setup</h1>
+<p>This one-time step deploys the Canopy AI endpoint to your Puter account. AI requests from players will then use the worker owner's Puter account rather than asking each player to sign in.</p>
+<p>Sign in with the Puter account you want to pay for Canopy's AI usage. The worker code is read from this site and stored in your Puter account; no token is shown or copied into the game.</p>
+<button id="deploy" type="button">Sign in and deploy Canopy AI</button>
+<div id="out" role="status" aria-live="polite">Ready. Press the button to begin.</div>
+<script src="https://js.puter.com/v2/"></script>
+<script>
+const out = document.getElementById("out");
+const button = document.getElementById("deploy");
+button.addEventListener("click", async () => {
+  button.disabled = true;
+  try {
+    // Call signIn immediately in the click handler. Awaiting any other
+    // async work first can make Safari and other browsers block the popup.
+    out.textContent = "Opening Puter sign-in…";
+    await puter.auth.signIn();
+    out.textContent = "Reading worker source from this site…";
+    const response = await fetch(new URL("./canopy-ai-worker.js", location.href), { cache: "no-store" });
+    if (!response.ok) throw new Error("Could not load worker source (HTTP " + response.status + ").");
+    const source = await response.text();
+    if (!source.includes("me.puter.ai.chat")) throw new Error("The worker source is missing or not the expected Canopy worker.");
+
+    out.textContent = "Checking whether the worker already exists…";
+    const existing = await puter.workers.get("canopy-ai");
+    let workerUrl;
+    if (existing) {
+      if (!existing.file_path) throw new Error("Puter found the existing worker but did not return its source-file path.");
+      out.textContent = "Updating your existing Canopy AI worker…";
+      await puter.fs.write(existing.file_path, source);
+      workerUrl = existing.url;
+    } else {
+      out.textContent = "Saving worker source to your Puter account…";
+      await puter.fs.write("canopy-ai-worker.js", source);
+      out.textContent = "Creating the Canopy AI worker…";
+      const deployed = await puter.workers.create("canopy-ai", "canopy-ai-worker.js", { sandbox: false });
+      workerUrl = deployed.url;
+    }
+    if (!workerUrl) throw new Error("Puter deployed the worker but did not return its URL.");
+    out.textContent = "Waiting for Puter to publish the worker…";
+    await new Promise(resolve => setTimeout(resolve, 15000));
+    out.textContent = "Checking the deployed worker…";
+    const health = await puter.workers.exec(workerUrl.replace(/\/$/, "") + "/health", { cache: "no-store" });
+    const status = await health.json();
+    if (!health.ok || !status.ok) throw new Error("The worker is deployed, but its health check did not pass. Wait 30 seconds and press the button again.");
+    out.textContent = "Success — Canopy AI worker is live.\n\nEndpoint: " + workerUrl + "\n\nYou can safely close this page. The game still needs to be connected to this endpoint before players use it.";
+    button.textContent = "Worker deployed";
+  } catch (error) {
+    out.textContent = "Deployment failed: " + String(error?.message || error) + "\n\nYou can try again after fixing the issue above.";
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
