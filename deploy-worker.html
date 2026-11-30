@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deploy Canopy AI worker</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:680px;margin:48px auto;padding:0 18px;background:#07140f;color:#e9f5ee}
+h1{color:#5ef2ff}button{padding:12px 18px;border:0;background:#5ef2ff;color:#021019;font-weight:700;cursor:pointer}
+#out{white-space:pre-wrap;background:#12251d;padding:14px;border:1px solid #24473a;margin-top:18px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>Canopy shared AI setup</h1>
+<p>This one-time step deploys the Canopy AI endpoint to your Puter account. AI requests from players will then use the worker owner's account rather than asking each player to sign in.</p>
+<p>Sign in with the Puter account you want to pay for Canopy's AI usage. The worker code is read from this repository and stored in your Puter account; no token is shown or copied into the game.</p>
+<button id="deploy">Sign in and deploy Canopy AI</button>
+<div id="out" role="status">Not deployed yet.</div>
+<script src="https://js.puter.com/v2/"></script>
+<script>
+const out = document.getElementById("out");
+document.getElementById("deploy").addEventListener("click", async () => {
+  const button = document.getElementById("deploy");
+  button.disabled = true;
+  out.textContent = "Signing in to Puter…";
+  try {
+    await puter.auth.signIn();
+    out.textContent = "Reading worker source…";
+    const response = await fetch("./canopy-ai-worker.js", { cache: "no-store" });
+    if (!response.ok) throw new Error("Could not load worker source from this site (HTTP " + response.status + ").");
+    const source = await response.text();
+    if (!source.includes("me.puter.ai.chat")) throw new Error("The worker source did not look right; nothing was deployed.");
+    out.textContent = "Saving worker source to your Puter account…";
+    await puter.fs.write("canopy-ai-worker.js", source);
+    out.textContent = "Deploying worker. This can take up to 30 seconds…";
+    const result = await puter.workers.create("canopy-ai", "canopy-ai-worker.js", { sandbox: false });
+    out.textContent = "Worker deployed.\n\nEndpoint: " + result.url + "\n\nKeep this page private to your setup if you like; no API token is displayed.";
+  } catch (error) {
+    out.textContent = "Deployment failed: " + String(error?.message || error);
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
