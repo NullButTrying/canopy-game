@@ -56,7 +56,7 @@ button.addEventListener("click", async () => {
     const health = await puter.workers.exec(workerUrl.replace(/\/$/, "") + "/health", { cache: "no-store" });
     const status = await health.json();
     if (!health.ok || !status.ok) throw new Error("The worker is deployed, but its health check did not pass. Wait 30 seconds and press the button again.");
-    out.textContent = "Success — Canopy AI worker is live.\n\nEndpoint: " + workerUrl + "\n\nYou can safely close this page. The game still needs to be connected to this endpoint before players use it.";
+    out.textContent = "Success — Canopy AI worker is live.\n\nEndpoint: " + workerUrl + "\n\nYou can safely close this page. The game is configured to use this endpoint. Refresh Canopy after deployment to use the shared AI account and its 100-request daily cap.";
     button.textContent = "Worker deployed";
   } catch (error) {
     out.textContent = "Deployment failed: " + String(error?.message || error) + "\n\nYou can try again after fixing the issue above.";
