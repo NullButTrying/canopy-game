@@ -6,7 +6,15 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
 });
 
+router.get("/health", async () => ({ ok: true, service: "canopy-ai" }));
+
 router.post("/", async ({ request }) => {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== "https://canopy.root.sx") {
+    return json({ error: "Origin not allowed." }, 403);
+  }
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (declaredLength > 16_000) return json({ error: "Request body is too large." }, 413);
   // Basic guardrails for a public endpoint. This is a best-effort per-edge rate limit,
   // not a substitute for a stronger abuse-control layer if the game becomes popular.
   const ip = (request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
