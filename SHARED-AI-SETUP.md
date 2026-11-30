@@ -8,7 +8,7 @@ This change prepares a shared Puter Serverless Worker so players do not need ind
 2. Visit `https://canopy.root.sx/deploy-worker.html`.
 3. Click **Sign in and deploy Canopy AI** and sign in to the Puter account that should own AI usage.
 4. The page deploys the worker named `canopy-ai`. Its URL should be `https://canopy-ai.puter.work`.
-5. Test the endpoint by sending a POST request with JSON `{"prompt":"Return ONLY JSON: {\"ok\":true}"}`; a successful response has a `json` field.
+5. The deploy page waits briefly and checks the worker `/health` endpoint. If it reports success, the worker is live. Then connect the game frontend to the worker URL.
 
 The worker name is intentionally stable. If updating its code later, update the source file in Puter and redeploy the existing worker rather than creating a second worker name.
 
