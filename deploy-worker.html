@@ -24,11 +24,10 @@ const button = document.getElementById("deploy");
 button.addEventListener("click", async () => {
   button.disabled = true;
   try {
-    out.textContent = "Checking Puter sign-in…";
-    if (!(await puter.auth.isSignedIn())) {
-      out.textContent = "Opening Puter sign-in…";
-      await puter.auth.signIn();
-    }
+    // Call signIn immediately in the click handler. Awaiting any other
+    // async work first can make Safari and other browsers block the popup.
+    out.textContent = "Opening Puter sign-in…";
+    await puter.auth.signIn();
     out.textContent = "Reading worker source from this site…";
     const response = await fetch(new URL("./canopy-ai-worker.js", location.href), { cache: "no-store" });
     if (!response.ok) throw new Error("Could not load worker source (HTTP " + response.status + ").");
