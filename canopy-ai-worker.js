@@ -4,7 +4,7 @@ const windows = new Map();
 const DAILY_AI_LIMIT = 100;
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status,
-  headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+  headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Access-Control-Allow-Origin": "https://canopy.root.sx" }
 });
 
 router.get("/health", async () => ({ ok: true, service: "canopy-ai", dailyLimit: DAILY_AI_LIMIT }));
@@ -17,7 +17,8 @@ router.get("/daily", async ({ request }) => {
   const day = new Date().toISOString().slice(0, 10);
   const key = "canopy:daily:questions:" + day;
   const valid = value => Array.isArray(value) && value.length === 7 &&
-    value.every(item => item && typeof item.q === "string" && Array.isArray(item.o) && item.o.length >= 6);
+    value.every(item => item && typeof item.q === "string" && Array.isArray(item.o) && item.o.length >= 6 &&
+      item.o.every(answer => answer && typeof answer.name === "string" && Array.isArray(answer.keys) && typeof answer.g === "number"));
   try {
     const saved = await me.puter.kv.get(key);
     if (valid(saved)) return json({ qs: saved, day });
@@ -35,8 +36,23 @@ router.get("/daily", async ({ request }) => {
     const first = Math.min(...["[", "{"].map(mark => content.indexOf(mark) < 0 ? 1e9 : content.indexOf(mark)));
     const last = Math.max(content.lastIndexOf("]"), content.lastIndexOf("}"));
     if (first === 1e9 || last < first) throw new Error("Puter returned an unreadable daily prompt set.");
-    const parsed = JSON.parse(content.slice(first, last + 1));
-    if (!valid(parsed)) throw new Error("Puter returned an invalid daily prompt set.");
+    const raw = JSON.parse(content.slice(first, last + 1));
+    if (!Array.isArray(raw) || raw.length < 7) throw new Error("Puter returned an invalid daily prompt set.");
+    const parsed = raw.slice(0, 7).map(item => ({
+      q: String(item.q || "").slice(0, 90),
+      o: (Array.isArray(item.o) ? item.o : []).filter(answer => answer && typeof answer.n === "string").map(answer => {
+        const name = answer.n.slice(0, 40);
+        const norm = value => String(value).toLowerCase().replace(/^(a|an|the)\\s+/, "").replace(/[^a-z0-9]/g, "").replace(/s$/, "");
+        return { name, keys: [name, ...(Array.isArray(answer.a) ? answer.a : [])].map(norm).filter(Boolean),
+          g: Math.max(1, Math.min(99, Math.round(+answer.r) || 1)) };
+      })
+    }));
+    if (!parsed.every(item => item.q && item.o.length >= 6)) throw new Error("Puter returned an invalid daily prompt set.");
+    parsed.forEach(item => {
+      const rarest = item.o.reduce((best, answer) => answer.g > best.g ? answer : best);
+      rarest.g = 100;
+      rarest.top = 1;
+    });
     const expiry = Math.floor(Date.now() / 1000) + 172800;
     await me.puter.kv.set(key, parsed, expiry, { onlyIfAbsent: true });
     const finalSet = await me.puter.kv.get(key);
