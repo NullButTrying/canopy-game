@@ -336,34 +336,36 @@ function startLevel(i){const L=LEVELS[i];TOTAL=8;MAXM=800;SECS=L.t;S={daily:fals
 function lvRec(m){const s=load(),L=LEVELS[S.lv];s.lv=s.lv||{};if(m>(s.lv[S.lv]||0))s.lv[S.lv]=m;save(s);if(m>=L.g)return S.lv+1<LEVELS.length?"Level cleared! "+LEVELS[S.lv+1].n+" is unlocked.":"Level cleared! That is every level.";return"Goal: "+L.g+" m. You missed it by "+(L.g-m)+" m. Try again!"}
 function levelsScreen(){MAXM=700;setAlt(0);const s=load(),b=s.lv||{};card.innerHTML=`<div class="pill" style="align-self:flex-start">levels</div><h2 class="q" style="margin:12px 0 6px">Pick a level</h2>${lvl(s)}<p class="note" style="margin-top:10px">Each level has 8 questions. Reach the goal height to unlock the next one. The questions are the same every time, so you can master them.</p><div class="ranks" style="max-height:44vh">${LEVELS.map((L,i)=>{const un=i===0||(b[i-1]||0)>=LEVELS[i-1].g,cl=(b[i]||0)>=L.g;return`<div class="opt"><div><b>${i+1}. ${L.n}</b><span>${un?(cl?"CLEARED":"goal "+L.g+" m"):"LOCKED"}</span></div><div class="b"><i style="width:${Math.min(100,(b[i]||0)/L.g*100)}%;background:${cl?"var(--leaf)":"var(--glow)"}"></i></div><div style="margin-top:4px"><button class="alt" data-l="${i}" ${un?"":"disabled"} style="padding:8px 12px;margin:0">${un?"Play":"Locked"} · ${L.t}s · best ${b[i]||0} m</button></div></div>`}).join("")}</div><p class="note" style="margin:10px 0 0;font-size:.95rem">Credits: <a href="https://freedns.afraid.org" target="_blank" rel="noopener" style="color:var(--glow)">FreeDNS</a></p><div class="row"><button class="alt" id="lb">Back</button></div>`;card.querySelectorAll("[data-l]").forEach(x=>x.onclick=()=>start("level",+x.dataset.l));$("lb").onclick=menuScreen}
 function shareCard(data){
-const c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d");
-const sky=g.createLinearGradient(0,0,0,1350);sky.addColorStop(0,"#07152d");sky.addColorStop(.42,"#123e58");sky.addColorStop(.75,"#17634f");sky.addColorStop(1,"#071d20");g.fillStyle=sky;g.fillRect(0,0,1080,1350);
-const glow=(x,y,r,col)=>{const a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,col);a.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=a;g.fillRect(x-r,y-r,r*2,r*2)};
-glow(820,245,310,"rgba(100,235,255,.25)");glow(240,650,350,"rgba(55,225,155,.17)");
-for(let i=0;i<190;i++){const x=(i*197+53)%1080,y=(i*313+29)%850;g.globalAlpha=.35+(i%5)*.12;g.fillStyle=i%7===0?"#9ffff0":"#ffffff";g.fillRect(x,y,i%9===0?5:3,i%9===0?5:3)}g.globalAlpha=1;
-g.fillStyle="#e8fbff";g.beginPath();g.arc(835,220,72,0,Math.PI*2);g.fill();g.fillStyle="#123e58";g.beginPath();g.arc(865,194,66,0,Math.PI*2);g.fill();
-// distant layered hills
-for(let j=0;j<4;j++){g.beginPath();g.moveTo(0,650+j*75);for(let x=0;x<=1080;x+=90)g.lineTo(x,560+j*82+Math.sin(x*.009+j*1.7)*65);g.lineTo(1080,1000);g.lineTo(0,1000);g.closePath();g.fillStyle=["#123d48","#10503f","#0b3b32","#082b29"][j];g.fill()}
-// giant tree trunk and sweeping branches
-g.save();g.lineCap="round";g.lineJoin="round";g.strokeStyle="#39291f";g.lineWidth=118;g.beginPath();g.moveTo(510,1450);g.bezierCurveTo(470,1120,600,850,530,520);g.bezierCurveTo(490,350,420,245,380,155);g.stroke();g.lineWidth=66;g.beginPath();g.moveTo(535,850);g.bezierCurveTo(340,700,245,565,100,525);g.moveTo(540,730);g.bezierCurveTo(710,600,820,460,1020,420);g.moveTo(500,570);g.bezierCurveTo(380,430,330,330,280,250);g.stroke();g.strokeStyle="#765039";g.lineWidth=17;g.beginPath();g.moveTo(505,1380);g.bezierCurveTo(480,1080,585,830,520,520);g.stroke();g.restore();
-// dense, varied canopy clusters
-const leaf=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.ellipse(x,y,r*.92,r*.62,Math.sin(x*.02+y*.01)*.5,0,Math.PI*2);g.fill()};
-const greens=["#145b45","#197451","#23865b","#2c9b68","#55b77a","#83c987","#b2df9b"];
-for(let i=0;i<170;i++){const x=(i*137+31)%1160-40,y=110+(i*83)%610,r=22+(i*29)%42;leaf(x,y,r,greens[i%greens.length])}
-for(let i=0;i<95;i++){const x=(i*181+87)%1120-20,y=270+(i*59)%470,r=12+(i*17)%24;leaf(x,y,r,greens[(i*3)%greens.length])}
-// glowing firefly on the tree
-glow(550,530,115,"rgba(255,230,130,.45)");g.fillStyle="#fff6bd";g.beginPath();g.arc(550,530,13,0,Math.PI*2);g.fill();g.fillStyle="#fff";g.beginPath();g.arc(546,526,5,0,Math.PI*2);g.fill();
-// vignette
-const vg=g.createRadialGradient(540,620,300,540,620,900);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,8,18,.62)");g.fillStyle=vg;g.fillRect(0,0,1080,1350);
-// clean editorial result panel
-g.fillStyle="rgba(3,17,31,.78)";g.beginPath();g.roundRect(62,760,956,510,28);g.fill();g.strokeStyle="rgba(154,239,220,.55)";g.lineWidth=3;g.stroke();
-g.textAlign="center";g.fillStyle="#b9f5df";g.font="bold 34px system-ui";g.fillText("CANOPY  /  THE GREAT TREE",540,825);
-g.fillStyle="#ffffff";g.font="800 76px system-ui";g.fillText(String(data.rank||"CLIMBER").toUpperCase(),540,925);
-g.fillStyle="#a8f4dc";g.font="800 166px system-ui";g.shadowColor="#66f3d0";g.shadowBlur=22;g.fillText((+data.score||0)+" m",540,1085);g.shadowBlur=0;
-g.fillStyle="#e5f7f2";g.font="30px system-ui";g.fillText((data.daily?"DAILY CLIMB":"CANOPY CHALLENGE")+(data.streak?"   •   "+data.streak+" DAY STREAK":""),540,1150);
-// branch markers rendered as little glowing leaves
-const logs=data.log||[];const cols=["#ff7b76","#d9b477","#66d69c","#5ee7ee","#ffffff"];const count=Math.min(logs.length,12);const width=count*43;for(let i=0;i<count;i++){const x=540-width/2+i*43+20,y=1208;g.save();g.translate(x,y);g.rotate(-.5);g.fillStyle=cols[Math.max(0,Math.min(4,bk(logs[i]))%5)];g.beginPath();g.ellipse(0,0,12,22,0,0,Math.PI*2);g.fill();g.restore()}
-g.fillStyle="#b5d8d1";g.font="25px system-ui";g.fillText("canopy.root.sx",540,1250);
+const c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d");g.imageSmoothingEnabled=false;
+const sky=g.createLinearGradient(0,0,0,1350);sky.addColorStop(0,"#101044");sky.addColorStop(.38,"#183c78");sky.addColorStop(.72,"#087b78");sky.addColorStop(1,"#062b38");g.fillStyle=sky;g.fillRect(0,0,1080,1350);
+// chunky pixel stars and colourful sky details
+const px=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)};
+for(let i=0;i<180;i++){const x=(i*197+53)%1080,y=(i*313+29)%790;px(x,y,i%8===0?9:5,i%8===0?9:5,["#fff1a8","#8cf7ff","#ff9de2","#b7ffb0"][i%4])}
+px(820,150,112,112,"#ffe58a");px(844,126,112,112,"#101044");px(820,174,16,16,"#fff5bf");
+// layered pixel hills
+for(let j=0;j<4;j++){const base=680+j*72;g.beginPath();g.moveTo(0,base);for(let x=0;x<=1080;x+=60)g.lineTo(x,base-70+Math.sin(x*.009+j*1.7)*58);g.lineTo(1080,1050);g.lineTo(0,1050);g.closePath();g.fillStyle=["#294b75","#176b68","#105448","#092f35"][j];g.fill()}
+// pixel-art trunk, branches and roots
+px(470,500,140,470,"#6b3e2d");px(440,600,190,340,"#87502f");px(490,510,36,490,"#b8753d");px(560,470,34,270,"#6b3e2d");
+px(260,475,300,62,"#6b3e2d");px(210,430,210,48,"#87502f");px(620,430,240,62,"#6b3e2d");px(790,370,170,54,"#87502f");px(350,350,170,54,"#6b3e2d");px(300,300,70,65,"#87502f");
+for(let i=0;i<9;i++){px(420-i*35,880+i*18,55,18,"#87502f");px(570+i*35,880+i*18,55,18,"#87502f")}
+// blocky canopy clusters in saturated greens, turquoise, gold and coral
+const palette=["#145b45","#16865b","#28b96e","#62d65b","#b1e34b","#17b7a5","#45d9c2","#e4bd4e","#ff8c69","#b66be0"];
+const blocks=[[60,320],[170,260],[300,220],[430,170],[570,180],[700,210],[840,250],[960,330],[90,430],[220,390],[340,330],[690,340],[820,390],[950,470],[160,520],[300,480],[760,490],[900,550],[420,260],[580,300]];
+for(let i=0;i<blocks.length;i++){const [x,y]=blocks[i],col=palette[i%palette.length];px(x,y,100,70,col);px(x+18,y-28,72,35,palette[(i+2)%palette.length]);px(x+12,y+55,35,28,palette[(i+3)%palette.length]);px(x+65,y+52,48,30,palette[(i+1)%palette.length]);px(x+28,y+18,18,18,"#d4ff87")}
+for(let i=0;i<90;i++){const x=(i*137+17)%1080,y=220+(i*83)%390;px(x,y,18+(i%3)*8,18+(i%3)*8,palette[i%palette.length])}
+// glowing pixel firefly
+px(520,510,40,40,"#fff0a0");px(530,500,20,60,"#fff7ce");px(510,520,60,20,"#ffe36e");px(492,482,12,12,"#fff");px(562,482,12,12,"#fff");
+// pixel-frame result panel
+px(48,760,984,520,"#050d28");px(64,776,952,488,"#1b3156");px(76,788,928,464,"#071a35");
+for(let x=90;x<1000;x+=32){px(x,780,16,8,"#48e3d0");px(x,1248,16,8,"#f3c85b")}
+g.textAlign="center";g.font="bold 34px monospace";g.fillStyle="#70f5df";g.fillText("CANOPY  /  THE GREAT TREE",540,850);
+g.font="bold 76px monospace";g.fillStyle="#fff0a0";g.fillText(String(data.rank||"CLIMBER").toUpperCase(),540,950);
+g.font="bold 166px monospace";g.fillStyle="#ffdf68";g.shadowColor="#ff9d45";g.shadowBlur=18;g.fillText((+data.score||0)+" m",540,1110);g.shadowBlur=0;
+g.font="30px monospace";g.fillStyle="#a5f6e5";g.fillText((data.daily?"DAILY CLIMB":"CANOPY CHALLENGE")+(data.streak?"   •   "+data.streak+" DAY STREAK":""),540,1170);
+// coloured pixel branch markers
+const logs=data.log||[],cols=["#ff6b6b","#f6c453","#72e07b","#42d9ed","#bd83ff"];const count=Math.min(logs.length,12),width=count*42;
+for(let i=0;i<count;i++){const x=540-width/2+i*42,y=1200,col=cols[Math.max(0,Math.min(4,Math.floor((+logs[i]||0)/20)))];px(x,y,25,25,col);px(x+7,y-7,11,7,"#fff0a0")}
+g.font="25px monospace";g.fillStyle="#b9d9f4";g.fillText("canopy.root.sx",540,1238);
 return c}
 async function shareRes(t,data){const m=$("msg");const d=data||{score:0,rank:"CANOPY",log:[]};try{const canvas=shareCard(d),blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("Image creation failed");const file=new File([blob],"canopy-result.png",{type:"image/png"});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"My Canopy result",text:t});return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="canopy-result.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);try{await navigator.clipboard.writeText(t)}catch(e){}if(m)m.textContent="Your result image has been saved. Share canopy-result.png!";}catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(t);if(m)m.textContent="Image sharing isn't supported here; result text copied instead."}catch(x){if(m)m.textContent=t}}}
 let MAN=null;
