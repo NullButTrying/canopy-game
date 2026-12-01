@@ -4,10 +4,63 @@ const windows = new Map();
 const DAILY_AI_LIMIT = 100;
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status,
-  headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+  headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Access-Control-Allow-Origin": "https://canopy.root.sx" }
 });
 
 router.get("/health", async () => ({ ok: true, service: "canopy-ai", dailyLimit: DAILY_AI_LIMIT }));
+
+
+// Daily prompts live in the worker owner's private KV store, not in the public page source.
+router.get("/daily", async ({ request }) => {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== "https://canopy.root.sx") return json({ error: "Origin not allowed." }, 403);
+  const day = new Date().toISOString().slice(0, 10);
+  const key = "canopy:daily:questions:" + day;
+  const valid = value => Array.isArray(value) && value.length === 7 &&
+    value.every(item => item && typeof item.q === "string" && Array.isArray(item.o) && item.o.length >= 6 &&
+      item.o.every(answer => answer && typeof answer.name === "string" && Array.isArray(answer.keys) && typeof answer.g === "number"));
+  try {
+    const saved = await me.puter.kv.get(key);
+    if (valid(saved)) return json({ qs: saved, day });
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    const previous = await me.puter.kv.get("canopy:daily:questions:" + yesterday);
+    const seen = valid(previous) ? previous.map(item => item.q).join("; ") : "none";
+    const prompt = `You write prompts for Canopy, a rarity trivia game. Write exactly 7 different open-ended prompts (3-9 words each) naming broad categories with many valid answers. Use a varied mix of everyday life, nature, culture, science and language. Avoid current events, exact facts, and these recent prompts: ${seen}. For each prompt list 12 valid example answers (1-3 words) from obvious to extremely obscure. Give each answer a rarity r from 1 to 100. Include exactly one answer with r=100, at least two more above 85, and two below 10. Include alternate spellings or plurals in "a" when useful. Reply ONLY with JSON shaped like [{\"q\":\"Name a bird\",\"o\":[{\"n\":\"robin\",\"r\":4,\"a\":[\"robins\"]}]}].`;
+    const used = await me.puter.kv.incr("canopy:ai:daily:" + day);
+    if (used > DAILY_AI_LIMIT) return json({ error: "Canopy has reached its daily AI limit. Try again after midnight UTC." }, 429);
+    const response = await me.puter.ai.chat(prompt + "\n\nReply with ONLY valid JSON, no markdown.");
+    let content = typeof response === "string" ? response : response?.message?.content;
+    if (Array.isArray(content)) content = content.map(part => part?.text || "").join("");
+    if (!content && response?.text) content = response.text;
+    content = String(content || "").replace(/```json|```/g, "").trim();
+    const first = Math.min(...["[", "{"].map(mark => content.indexOf(mark) < 0 ? 1e9 : content.indexOf(mark)));
+    const last = Math.max(content.lastIndexOf("]"), content.lastIndexOf("}"));
+    if (first === 1e9 || last < first) throw new Error("Puter returned an unreadable daily prompt set.");
+    const raw = JSON.parse(content.slice(first, last + 1));
+    if (!Array.isArray(raw) || raw.length < 7) throw new Error("Puter returned an invalid daily prompt set.");
+    const parsed = raw.slice(0, 7).map(item => ({
+      q: String(item.q || "").slice(0, 90),
+      o: (Array.isArray(item.o) ? item.o : []).filter(answer => answer && typeof answer.n === "string").map(answer => {
+        const name = answer.n.slice(0, 40);
+        const norm = value => String(value).toLowerCase().replace(/^(a|an|the)\\s+/, "").replace(/[^a-z0-9]/g, "").replace(/s$/, "");
+        return { name, keys: [name, ...(Array.isArray(answer.a) ? answer.a : [])].map(norm).filter(Boolean),
+          g: Math.max(1, Math.min(99, Math.round(+answer.r) || 1)) };
+      })
+    }));
+    if (!parsed.every(item => item.q && item.o.length >= 6)) throw new Error("Puter returned an invalid daily prompt set.");
+    parsed.forEach(item => {
+      const rarest = item.o.reduce((best, answer) => answer.g > best.g ? answer : best);
+      rarest.g = 100;
+      rarest.top = 1;
+    });
+    const expiry = Math.floor(Date.now() / 1000) + 172800;
+    await me.puter.kv.set(key, parsed, expiry, { onlyIfAbsent: true });
+    const finalSet = await me.puter.kv.get(key);
+    return json({ qs: valid(finalSet) ? finalSet : parsed, day });
+  } catch (error) {
+    return json({ error: String(error?.message || error || "Daily climb failed").slice(0, 240) }, 502);
+  }
+});
 
 router.post("/", async ({ request }) => {
   const origin = request.headers.get("origin");
