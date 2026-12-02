@@ -55,7 +55,7 @@ button:hover{filter:brightness(1.08)}
 body{background:radial-gradient(ellipse at 50% -10%,#0b3a63 0%,transparent 55%),linear-gradient(180deg,var(--bg1),var(--bg2));background-attachment:fixed;font-family:ui-rounded,"SF Pro Rounded",Nunito,"Trebuchet MS",system-ui,sans-serif}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#bfe9ff,transparent),radial-gradient(2px 2px at 160px 60px,#fff9,transparent),radial-gradient(1px 1px at 230px 170px,#fff,transparent);background-size:260px 200px;opacity:.55;animation:drift 90s linear infinite}
 @keyframes drift{to{background-position:-260px 400px}}
-.wrap{position:relative}
+.wrap{position:relative;z-index:1}
 h1,.q,.big{font-family:ui-rounded,"SF Pro Rounded",Nunito,"Trebuchet MS",system-ui,sans-serif}
 h1{text-transform:lowercase;letter-spacing:.08em;text-shadow:0 0 18px var(--glow)}
 .card{backdrop-filter:blur(8px);box-shadow:0 0 44px rgba(94,242,255,.09),inset 0 0 0 1px rgba(94,242,255,.05);border-radius:24px}
@@ -72,7 +72,7 @@ button.alt{background:transparent;box-shadow:none}
 .fly{background:#fff;box-shadow:0 0 12px 4px var(--glow),0 0 28px 10px rgba(94,242,255,.5)}
 .alt-lab{color:var(--glow)}
 body::before{display:none}
-canvas#tree{position:fixed;inset:0;width:100vw;height:100vh;image-rendering:pixelated;z-index:-1}
+canvas#tree{position:fixed;inset:0;width:100vw;height:100vh;image-rendering:pixelated;z-index:0;pointer-events:none}
 #hud{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));font:.7rem "Press Start 2P",monospace;color:var(--glow);text-shadow:2px 2px 0 #000;z-index:2}
 body,input,.q,.note{font-family:VT323,ui-monospace,"Courier New",monospace}
 body{font-size:20px}
