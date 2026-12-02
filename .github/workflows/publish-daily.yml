@@ -1,0 +1,42 @@
+name: Publish daily Canopy questions
+
+on:
+  schedule:
+    - cron: "7 0 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/publish-daily.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fetch today's private-worker question set
+        env:
+          WORKER_URL: https://canopy-ai.puter.work
+        run: |
+          curl --fail --silent --show-error --retry 4 --retry-all-errors --retry-delay 5 \
+            "$WORKER_URL/daily" -o daily.json
+          TODAY="$(date -u +%F)"
+          jq -e --arg day "$TODAY" '.day == $day and (.qs | type == "array" and length == 7)' daily.json >/dev/null
+
+      - name: Publish to GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daily.json
+          if git diff --cached --quiet; then
+            echo "Daily questions are already published."
+            exit 0
+          fi
+          git commit -m "Publish daily Canopy questions"
+          git push origin main
