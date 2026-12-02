@@ -336,37 +336,62 @@ function startLevel(i){const L=LEVELS[i];TOTAL=8;MAXM=800;SECS=L.t;S={daily:fals
 function lvRec(m){const s=load(),L=LEVELS[S.lv];s.lv=s.lv||{};if(m>(s.lv[S.lv]||0))s.lv[S.lv]=m;save(s);if(m>=L.g)return S.lv+1<LEVELS.length?"Level cleared! "+LEVELS[S.lv+1].n+" is unlocked.":"Level cleared! That is every level.";return"Goal: "+L.g+" m. You missed it by "+(L.g-m)+" m. Try again!"}
 function levelsScreen(){MAXM=700;setAlt(0);const s=load(),b=s.lv||{};card.innerHTML=`<div class="pill" style="align-self:flex-start">levels</div><h2 class="q" style="margin:12px 0 6px">Pick a level</h2>${lvl(s)}<p class="note" style="margin-top:10px">Each level has 8 questions. Reach the goal height to unlock the next one. The questions are the same every time, so you can master them.</p><div class="ranks" style="max-height:44vh">${LEVELS.map((L,i)=>{const un=i===0||(b[i-1]||0)>=LEVELS[i-1].g,cl=(b[i]||0)>=L.g;return`<div class="opt"><div><b>${i+1}. ${L.n}</b><span>${un?(cl?"CLEARED":"goal "+L.g+" m"):"LOCKED"}</span></div><div class="b"><i style="width:${Math.min(100,(b[i]||0)/L.g*100)}%;background:${cl?"var(--leaf)":"var(--glow)"}"></i></div><div style="margin-top:4px"><button class="alt" data-l="${i}" ${un?"":"disabled"} style="padding:8px 12px;margin:0">${un?"Play":"Locked"} · ${L.t}s · best ${b[i]||0} m</button></div></div>`}).join("")}</div><p class="note" style="margin:10px 0 0;font-size:.95rem">Credits: <a href="https://freedns.afraid.org" target="_blank" rel="noopener" style="color:var(--glow)">FreeDNS</a></p><div class="row"><button class="alt" id="lb">Back</button></div>`;card.querySelectorAll("[data-l]").forEach(x=>x.onclick=()=>start("level",+x.dataset.l));$("lb").onclick=menuScreen}
 function shareCard(data){
-const c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d");g.imageSmoothingEnabled=false;
-const sky=g.createLinearGradient(0,0,0,1350);sky.addColorStop(0,"#101044");sky.addColorStop(.38,"#183c78");sky.addColorStop(.72,"#087b78");sky.addColorStop(1,"#062b38");g.fillStyle=sky;g.fillRect(0,0,1080,1350);
-// chunky pixel stars and colourful sky details
-const px=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)};
-for(let i=0;i<180;i++){const x=(i*197+53)%1080,y=(i*313+29)%790;px(x,y,i%8===0?9:5,i%8===0?9:5,["#fff1a8","#8cf7ff","#ff9de2","#b7ffb0"][i%4])}
-px(820,150,112,112,"#ffe58a");px(844,126,112,112,"#101044");px(820,174,16,16,"#fff5bf");
-// layered pixel hills
-for(let j=0;j<4;j++){const base=680+j*72;g.beginPath();g.moveTo(0,base);for(let x=0;x<=1080;x+=60)g.lineTo(x,base-70+Math.sin(x*.009+j*1.7)*58);g.lineTo(1080,1050);g.lineTo(0,1050);g.closePath();g.fillStyle=["#294b75","#176b68","#105448","#092f35"][j];g.fill()}
-// pixel-art trunk, branches and roots
-px(470,500,140,470,"#6b3e2d");px(440,600,190,340,"#87502f");px(490,510,36,490,"#b8753d");px(560,470,34,270,"#6b3e2d");
-px(260,475,300,62,"#6b3e2d");px(210,430,210,48,"#87502f");px(620,430,240,62,"#6b3e2d");px(790,370,170,54,"#87502f");px(350,350,170,54,"#6b3e2d");px(300,300,70,65,"#87502f");
-for(let i=0;i<9;i++){px(420-i*35,880+i*18,55,18,"#87502f");px(570+i*35,880+i*18,55,18,"#87502f")}
-// blocky canopy clusters in saturated greens, turquoise, gold and coral
-const palette=["#145b45","#16865b","#28b96e","#62d65b","#b1e34b","#17b7a5","#45d9c2","#e4bd4e","#ff8c69","#b66be0"];
-const blocks=[[60,320],[170,260],[300,220],[430,170],[570,180],[700,210],[840,250],[960,330],[90,430],[220,390],[340,330],[690,340],[820,390],[950,470],[160,520],[300,480],[760,490],[900,550],[420,260],[580,300]];
-for(let i=0;i<blocks.length;i++){const [x,y]=blocks[i],col=palette[i%palette.length];px(x,y,100,70,col);px(x+18,y-28,72,35,palette[(i+2)%palette.length]);px(x+12,y+55,35,28,palette[(i+3)%palette.length]);px(x+65,y+52,48,30,palette[(i+1)%palette.length]);px(x+28,y+18,18,18,"#d4ff87")}
-for(let i=0;i<90;i++){const x=(i*137+17)%1080,y=220+(i*83)%390;px(x,y,18+(i%3)*8,18+(i%3)*8,palette[i%palette.length])}
-// glowing pixel firefly
-px(520,510,40,40,"#fff0a0");px(530,500,20,60,"#fff7ce");px(510,520,60,20,"#ffe36e");px(492,482,12,12,"#fff");px(562,482,12,12,"#fff");
-// pixel-frame result panel
-px(48,760,984,520,"#050d28");px(64,776,952,488,"#1b3156");px(76,788,928,464,"#071a35");
-for(let x=90;x<1000;x+=32){px(x,780,16,8,"#48e3d0");px(x,1248,16,8,"#f3c85b")}
-g.textAlign="center";g.font="bold 34px monospace";g.fillStyle="#70f5df";g.fillText("CANOPY  /  THE GREAT TREE",540,850);
-g.font="bold 76px monospace";g.fillStyle="#fff0a0";g.fillText(String(data.rank||"CLIMBER").toUpperCase(),540,950);
-g.font="bold 166px monospace";g.fillStyle="#ffdf68";g.shadowColor="#ff9d45";g.shadowBlur=18;g.fillText((+data.score||0)+" m",540,1110);g.shadowBlur=0;
-g.font="30px monospace";g.fillStyle="#a5f6e5";g.fillText((data.daily?"DAILY CLIMB":"CANOPY CHALLENGE")+(data.streak?"   •   "+data.streak+" DAY STREAK":""),540,1170);
-// coloured pixel branch markers
-const logs=data.log||[],cols=["#ff6b6b","#f6c453","#72e07b","#42d9ed","#bd83ff"];const count=Math.min(logs.length,12),width=count*42;
-for(let i=0;i<count;i++){const x=540-width/2+i*42,y=1200,col=cols[Math.max(0,Math.min(4,Math.floor((+logs[i]||0)/20)))];px(x,y,25,25,col);px(x+7,y-7,11,7,"#fff0a0")}
-g.font="25px monospace";g.fillStyle="#b9d9f4";g.fillText("canopy.root.sx",540,1238);
-return c}
+const c=document.createElement("canvas");c.width=1080;c.height=1350;
+const g=c.getContext("2d");g.imageSmoothingEnabled=false;
+const rect=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+const line=(pts,col,width=3)=>{g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);g.strokeStyle=col;g.lineWidth=width;g.lineJoin="round";g.stroke()};
+const txt=(s,x,y,size,col,font="bold 28px monospace",align="center")=>{g.font=font;g.textAlign=align;g.textBaseline="middle";g.fillStyle=col;g.fillText(s,x,y)};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const sky=g.createLinearGradient(0,0,0,1350);sky.addColorStop(0,"#090f2c");sky.addColorStop(.38,"#142b50");sky.addColorStop(.72,"#174d50");sky.addColorStop(1,"#081e2b");rect(0,0,1080,1350,sky);
+// Distant aurora bands
+for(let k=0;k<3;k++){g.beginPath();g.moveTo(-80,250+k*75);g.bezierCurveTo(180,100+k*45,390,390+k*25,650,210+k*65);g.bezierCurveTo(820,110+k*45,970,180+k*40,1160,90+k*70);g.strokeStyle=["rgba(66,226,190,.12)","rgba(91,151,255,.10)","rgba(198,112,229,.09)"][k];g.lineWidth=44-k*9;g.stroke()}
+// Starfield, with varied pixel sizes
+for(let i=0;i<190;i++){const x=(i*193+41)%1080,y=(i*317+23)%790,s=i%13===0?8:i%4===0?5:3;rect(x,y,s,s,["#fff0b2","#a4f5e5","#9bbcff","#f7a9d8"][i%4]);if(i%13===0){rect(x-5,y+3,18,2,"rgba(255,240,178,.45)");rect(x+3,y-5,2,18,"rgba(255,240,178,.45)")}}
+ // Moon with pixel shadow and halo
+g.fillStyle="rgba(255,221,145,.10)";g.beginPath();g.arc(855,190,115,0,Math.PI*2);g.fill();
+rect(790,115,112,112,"#f8d98b");rect(814,91,64,24,"#f8d98b");rect(766,139,24,64,"#f8d98b");rect(814,227,64,24,"#f8d98b");rect(830,130,48,48,"#fff0b9");rect(870,178,24,24,"#eabf75");rect(790,202,24,24,"#eabf75");rect(902,115,24,112,"#142b50");rect(878,91,24,24,"#142b50");
+// Far mountain silhouettes
+line([[-30,750],[130,600],[245,690],[405,535],[555,680],[710,560],[870,680],[1000,570],[1120,690]],"#233e60",92);
+line([[-30,790],[140,685],[290,745],[470,630],[625,750],[805,640],[980,755],[1120,690]],"#1a5360",78);
+// Ground mist behind the tree
+for(let i=0;i<9;i++){rect((i*149)%1080,760+(i%3)*24,150,9,"rgba(124,228,198,.12)")}
+// Main tree trunk, roots and branches in chunky pixel-art
+rect(488,470,116,455,"#54352f");rect(514,455,62,480,"#9a603d");rect(478,600,42,270,"#70432f");rect(584,590,38,280,"#70432f");
+rect(390,535,115,48,"#754631");rect(325,490,105,42,"#98603a");rect(575,520,125,48,"#754631");rect(670,470,108,42,"#98603a");
+rect(430,405,78,42,"#754631");rect(580,395,76,42,"#754631");rect(365,360,90,34,"#70432f");rect(635,350,90,34,"#70432f");
+for(let i=0;i<7;i++){rect(492-i*35,885+i*12,52,16,"#805039");rect(560+i*35,885+i*12,52,16,"#805039")}
+rect(528,490,12,350,"#d18a52");rect(568,550,9,260,"#bd7848");
+// Pixel canopy, generated as overlapping stepped clusters
+const leafCols=["#124c43","#17664c","#1d8054","#27995a","#36b66a","#58c878","#8bd66a","#b5d86b","#0e716d","#1c9a91","#d3b45e"];
+const clusters=[[95,420,4],[205,330,4],[330,270,4],[465,235,4],[610,250,4],[745,300,4],[870,390,4],[150,535,3],[300,470,3],[720,470,3],[860,540,3],[435,360,3],[600,390,3]];
+for(let n=0;n<clusters.length;n++){const [cx,cy,r]=clusters[n];for(let yy=-r;yy<=r;yy++){for(let xx=-r;xx<=r;xx++){if(Math.abs(xx)+Math.abs(yy)>r*1.65)continue;const v=(n*17+xx*7+yy*11+50);if(((v%7)+7)%7===0)continue;const col=leafCols[Math.abs(v)%leafCols.length];rect(cx+xx*25,cy+yy*22,27,24,col);if((xx+yy+n)%5===0)rect(cx+xx*25+5,cy+yy*22+4,8,7,"#d2ed8a")}}}
+// Tiny blossoms / lantern fruit for jewel-like colour
+for(let i=0;i<38;i++){const x=(i*83+113)%900+65,y=330+(i*59)%330;rect(x,y,9,9,["#ffd36d","#f28d88","#9ce9d5","#c8a4ff"][i%4]);if(i%3===0)rect(x+9,y+3,5,5,"#fff0bd")}
+// Fireflies
+for(let i=0;i<13;i++){const x=(i*157+90)%980+30,y=510+(i*71)%350;g.fillStyle="rgba(255,220,117,.18)";g.beginPath();g.arc(x,y,19,0,Math.PI*2);g.fill();rect(x-3,y-3,7,7,"#ffe58d")}
+// Foreground forest floor
+line([[-30,925],[160,875],[320,930],[510,875],[700,930],[870,870],[1110,920]],"#0c3437",86);
+for(let i=0;i<22;i++){const x=(i*97+21)%1080,y=884+(i%4)*19;rect(x,y,18,7,["#55b87b","#a6c76a","#e2bd65"][i%3])}
+// Header plaque
+rect(54,48,972,98,"rgba(5,13,35,.76)");rect(54,48,8,98,"#6de0bd");rect(72,64,936,66,"rgba(255,255,255,.035)");
+txt("C A N O P Y",540,83,36,"#d7f7e9","bold 34px monospace");
+txt("A LITTLE HIGHER. A LITTLE WILDER.",540,119,15,"#8cb9c1","bold 15px monospace");
+// Result card with layered pixel border
+rect(42,958,996,348,"#050d20");rect(50,966,980,332,"#c79c53");rect(60,976,960,312,"#172b45");rect(72,988,936,288,"#0b1c34");
+rect(72,988,936,8,"#5bd5bd");rect(72,1268,936,8,"#d6a957");
+for(let x=88;x<1000;x+=32){rect(x,1000,12,5,"#79e2c5");rect(x,1250,12,5,"#e5bf70")}
+txt(data.daily?"DAILY CLIMB":"YOUR CANOPY CLIMB",540,1030,22,"#8ee8d0","bold 22px monospace");
+const rank=String(data.rank||"CLIMBER").toUpperCase();
+g.font="bold 54px monospace";while(g.measureText(rank).width>850)g.font="bold "+(parseInt(g.font,10)-2)+"px monospace";txt(rank,540,1090,54,"#f4f0d7",g.font);
+txt((+data.score||0)+" m",540,1170,96,"#ffdb79","bold 96px monospace");
+if(data.streak)txt("✦  "+data.streak+" DAY STREAK  ✦",540,1220,18,"#a9d9ee","bold 18px monospace");
+else txt("FIND YOUR PLACE IN THE TREETOPS",540,1220,16,"#9ab8c7","bold 16px monospace");
+// Small progress gems
+const logs=data.log||[],count=Math.min(logs.length,12),cols=["#f08c78","#e8bd5e","#83d57e","#61d8d0","#9e9cf4"];
+const total=count*27;for(let i=0;i<count;i++){const x=540-total/2+i*27,y=1240,col=cols[cl(Math.floor((+logs[i]||0)/20),0,4)];rect(x,y,16,16,col);rect(x+4,y-4,8,4,"#fff0c1")}
+txt("canopy.root.sx",540,1282,15,"#a9c7d0","bold 15px monospace");
+return c
+}
 async function shareRes(t,data){const m=$("msg");const d=data||{score:0,rank:"CANOPY",log:[]};try{const canvas=shareCard(d),blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("Image creation failed");const file=new File([blob],"canopy-result.png",{type:"image/png"});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"My Canopy result",text:t});return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="canopy-result.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);try{await navigator.clipboard.writeText(t)}catch(e){}if(m)m.textContent="Your result image has been saved. Share canopy-result.png!";}catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(t);if(m)m.textContent="Image sharing isn't supported here; result text copied instead."}catch(x){if(m)m.textContent=t}}}
 let MAN=null;
 (function(){const fb=document.createElement("button");fb.id="fol";fb.className="alt";fb.textContent="Follow climber";fb.style.cssText="position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:6;display:none;margin:0;padding:10px 12px;font-size:.6rem";fb.onclick=()=>{MAN=null};document.body.appendChild(fb);
