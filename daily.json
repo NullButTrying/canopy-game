@@ -1,0 +1,483 @@
+{
+  "day": "2026-12-02",
+  "qs": [
+    {
+      "q": "Name a tree",
+      "o": [
+        {
+          "name": "Oak",
+          "keys": [
+            "oak",
+            "oaks"
+          ],
+          "g": 5
+        },
+        {
+          "name": "Maple",
+          "keys": [
+            "maple",
+            "maples"
+          ],
+          "g": 12
+        },
+        {
+          "name": "Birch",
+          "keys": [
+            "birch",
+            "birches"
+          ],
+          "g": 20
+        },
+        {
+          "name": "Rowan",
+          "keys": [
+            "rowan",
+            "rowans",
+            "mountain ash"
+          ],
+          "g": 38
+        },
+        {
+          "name": "Ginkgo",
+          "keys": [
+            "ginkgo",
+            "maidenhair tree"
+          ],
+          "g": 61
+        },
+        {
+          "name": "Monkey puzzle",
+          "keys": [
+            "monkey puzzle",
+            "monkey puzzle tree",
+            "araucaria"
+          ],
+          "g": 78
+        },
+        {
+          "name": "Dawn redwood",
+          "keys": [
+            "dawn redwood",
+            "metasequoia"
+          ],
+          "g": 91
+        },
+        {
+          "name": "Wollemia pine",
+          "keys": [
+            "wollemia pine",
+            "wollemia",
+            "wollemi pine"
+          ],
+          "g": 100
+        }
+      ]
+    },
+    {
+      "q": "Name a sea creature",
+      "o": [
+        {
+          "name": "Shark",
+          "keys": [
+            "shark",
+            "sharks"
+          ],
+          "g": 5
+        },
+        {
+          "name": "Dolphin",
+          "keys": [
+            "dolphin",
+            "dolphins"
+          ],
+          "g": 12
+        },
+        {
+          "name": "Jellyfish",
+          "keys": [
+            "jellyfish",
+            "jelly fish"
+          ],
+          "g": 23
+        },
+        {
+          "name": "Mantis shrimp",
+          "keys": [
+            "mantis shrimp"
+          ],
+          "g": 49
+        },
+        {
+          "name": "Nudibranch",
+          "keys": [
+            "nudibranch",
+            "sea slug"
+          ],
+          "g": 70
+        },
+        {
+          "name": "Gulper eel",
+          "keys": [
+            "gulper eel",
+            "pelican eel"
+          ],
+          "g": 83
+        },
+        {
+          "name": "Dumbo octopus",
+          "keys": [
+            "dumbo octopus"
+          ],
+          "g": 94
+        },
+        {
+          "name": "Yeti crab",
+          "keys": [
+            "yeti crab",
+            "kiwa hirsuta"
+          ],
+          "g": 100
+        }
+      ]
+    },
+    {
+      "q": "Name something found in a cave",
+      "o": [
+        {
+          "name": "Bats",
+          "keys": [
+            "bat",
+            "bats"
+          ],
+          "g": 5
+        },
+        {
+          "name": "Stalactite",
+          "keys": [
+            "stalactite",
+            "stalactites"
+          ],
+          "g": 15
+        },
+        {
+          "name": "Stalagmite",
+          "keys": [
+            "stalagmite",
+            "stalagmites"
+          ],
+          "g": 22
+        },
+        {
+          "name": "Blind salamander",
+          "keys": [
+            "blind salamander",
+            "olm"
+          ],
+          "g": 48
+        },
+        {
+          "name": "Cave pearl",
+          "keys": [
+            "cave pearl",
+            "cave pearls"
+          ],
+          "g": 66
+        },
+        {
+          "name": "Moonmilk",
+          "keys": [
+            "moonmilk",
+            "moon milk"
+          ],
+          "g": 82
+        },
+        {
+          "name": "Troglobite",
+          "keys": [
+            "troglobite",
+            "troglobiont"
+          ],
+          "g": 94
+        },
+        {
+          "name": "Leptodirus beetle",
+          "keys": [
+            "leptodirus beetle",
+            "leptodirus hochenwartii"
+          ],
+          "g": 100
+        }
+      ]
+    },
+    {
+      "q": "Name a musical instrument",
+      "o": [
+        {
+          "name": "Piano",
+          "keys": [
+            "piano",
+            "pianos"
+          ],
+          "g": 5
+        },
+        {
+          "name": "Guitar",
+          "keys": [
+            "guitar",
+            "guitars"
+          ],
+          "g": 12
+        },
+        {
+          "name": "Violin",
+          "keys": [
+            "violin",
+            "violins"
+          ],
+          "g": 21
+        },
+        {
+          "name": "Hurdy-gurdy",
+          "keys": [
+            "hurdy gurdy",
+            "hurdy-gurdy"
+          ],
+          "g": 48
+        },
+        {
+          "name": "Glass armonica",
+          "keys": [
+            "glass armonica",
+            "glass harmonica"
+          ],
+          "g": 72
+        },
+        {
+          "name": "Nyckelharpa",
+          "keys": [
+            "nyckelharpa",
+            "keyed fiddle"
+          ],
+          "g": 87
+        },
+        {
+          "name": "Ondes Martenot",
+          "keys": [
+            "ondes martenot",
+            "ondes"
+          ],
+          "g": 95
+        },
+        {
+          "name": "Octobass",
+          "keys": [
+            "octobass"
+          ],
+          "g": 100
+        }
+      ]
+    },
+    {
+      "q": "Name a bird",
+      "o": [
+        {
+          "name": "Robin",
+          "keys": [
+            "robin",
+            "robins"
+          ],
+          "g": 5
+        },
+        {
+          "name": "Blackbird",
+          "keys": [
+            "blackbird",
+            "blackbirds"
+          ],
+          "g": 13
+        },
+        {
+          "name": "Kingfisher",
+          "keys": [
+            "kingfisher",
+            "kingfishers"
+          ],
+          "g": 27
+        },
+        {
+          "name": "Hoopoe",
+          "keys": [
+            "hoopoe",
+            "hoopoes"
+          ],
+          "g": 50
+        },
+        {
+          "name": "Shoebill",
+          "keys": [
+            "shoebill",
+            "shoebills"
+          ],
+          "g": 71
+        },
+        {
+          "name": "Kakapo",
+          "keys": [
+            "kakapo",
+            "kakapos",
+            "kākāpō"
+          ],
+          "g": 86
+        },
+        {
+          "name": "Oilbird",
+          "keys": [
+            "oilbird",
+            "oilbirds"
+          ],
+          "g": 95
+        },
+        {
+          "name": "Stresemann's bristlefront",
+          "keys": [
+            "stresemanns bristlefront",
+            "stresemann's bristlefront",
+            "bristlefront"
+          ],
+          "g": 100
+        }
+      ]
+    },
+    {
+      "q": "Name a type of cloud",
+      "o": [
+        {
+          "name": "Cumulus",
+          "keys": [
+            "cumulus"
+          ],
+          "g": 8
+        },
+        {
+          "name": "Cirrus",
+          "keys": [
+            "cirrus"
+          ],
+          "g": 18
+        },
+        {
+          "name": "Stratus",
+          "keys": [
+            "stratus"
+          ],
+          "g": 25
+        },
+        {
+          "name": "Lenticular",
+          "keys": [
+            "lenticular",
+            "lenticular cloud"
+          ],
+          "g": 52
+        },
+        {
+          "name": "Mammatus",
+          "keys": [
+            "mammatus",
+            "mammatus cloud"
+          ],
+          "g": 73
+        },
+        {
+          "name": "Noctilucent",
+          "keys": [
+            "noctilucent",
+            "noctilucent cloud"
+          ],
+          "g": 88
+        },
+        {
+          "name": "Kelvin-Helmholtz",
+          "keys": [
+            "kelvin helmholtz",
+            "kelvin helmholtz cloud"
+          ],
+          "g": 96
+        },
+        {
+          "name": "Asperitas",
+          "keys": [
+            "asperitas",
+            "asperitas cloud"
+          ],
+          "g": 100
+        }
+      ]
+    },
+    {
+      "q": "Name a gemstone",
+      "o": [
+        {
+          "name": "Diamond",
+          "keys": [
+            "diamond",
+            "diamonds"
+          ],
+          "g": 5
+        },
+        {
+          "name": "Ruby",
+          "keys": [
+            "ruby",
+            "rubies"
+          ],
+          "g": 13
+        },
+        {
+          "name": "Emerald",
+          "keys": [
+            "emerald",
+            "emeralds"
+          ],
+          "g": 22
+        },
+        {
+          "name": "Moonstone",
+          "keys": [
+            "moonstone",
+            "moonstones"
+          ],
+          "g": 44
+        },
+        {
+          "name": "Labradorite",
+          "keys": [
+            "labradorite"
+          ],
+          "g": 68
+        },
+        {
+          "name": "Alexandrite",
+          "keys": [
+            "alexandrite"
+          ],
+          "g": 85
+        },
+        {
+          "name": "Painite",
+          "keys": [
+            "painite"
+          ],
+          "g": 96
+        },
+        {
+          "name": "Grandidierite",
+          "keys": [
+            "grandidierite"
+          ],
+          "g": 100
+        }
+      ]
+    }
+  ]
+}
