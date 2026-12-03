@@ -2,6 +2,7 @@
 // AI usage and the daily counter belong to the Puter account that owns this worker.
 const windows = new Map();
 const DAILY_AI_LIMIT = 100;
+const AI_MODEL = "gpt-5.4-nano";
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status,
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Access-Control-Allow-Origin": "https://canopy.root.sx" }
@@ -28,7 +29,7 @@ router.get("/daily", async ({ request }) => {
     const prompt = `You write prompts for Canopy, a rarity trivia game. Write exactly 7 different open-ended prompts (3-9 words each) naming broad categories with many valid answers. Use a varied mix of everyday life, nature, culture, science and language. Avoid current events, exact facts, and these recent prompts: ${seen}. For each prompt list 12 valid example answers (1-3 words) from obvious to extremely obscure. Give each answer a rarity r from 1 to 100. Include exactly one answer with r=100, at least two more above 85, and two below 10. Include alternate spellings or plurals in "a" when useful. Reply ONLY with JSON shaped like [{\"q\":\"Name a bird\",\"o\":[{\"n\":\"robin\",\"r\":4,\"a\":[\"robins\"]}]}].`;
     const used = await me.puter.kv.incr("canopy:ai:daily:" + day);
     if (used > DAILY_AI_LIMIT) return json({ error: "Canopy has reached its daily AI limit. Try again after midnight UTC." }, 429);
-    const response = await me.puter.ai.chat(prompt + "\n\nReply with ONLY valid JSON, no markdown.");
+    const response = await me.puter.ai.chat(prompt + "\n\nReply with ONLY valid JSON, no markdown.", { model: AI_MODEL });
     let content = typeof response === "string" ? response : response?.message?.content;
     if (Array.isArray(content)) content = content.map(part => part?.text || "").join("");
     if (!content && response?.text) content = response.text;
@@ -108,7 +109,8 @@ router.post("/", async ({ request }) => {
   try {
     // 'me' is the worker owner's Puter identity; players do not need to sign in.
     const response = await me.puter.ai.chat(
-      body.prompt + "\n\nReply with ONLY valid JSON, no markdown."
+      body.prompt + "\n\nReply with ONLY valid JSON, no markdown.",
+      { model: AI_MODEL }
     );
     let content = typeof response === "string" ? response : response?.message?.content;
     if (Array.isArray(content)) content = content.map(part => part?.text || "").join("");
