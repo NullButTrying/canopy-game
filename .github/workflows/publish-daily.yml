@@ -1,4 +1,5 @@
 name: Publish daily Canopy questions
+# Keep the static daily feed refreshed for GitHub Pages clients.
 
 on:
   schedule:
