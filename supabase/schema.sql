@@ -111,6 +111,7 @@ select username,coins,wins from public.profiles order by coins desc,wins desc li
 
 grant usage on schema public to anon, authenticated;
 grant select on public.profiles, public.leaderboard to anon, authenticated;
+revoke insert, update, delete on public.profiles from anon, authenticated;
 grant select on public.inventory, public.game_results to authenticated;
 grant execute on function public.record_game_result(integer,boolean,integer) to authenticated;
 grant execute on function public.claim_daily_bonus() to authenticated;
