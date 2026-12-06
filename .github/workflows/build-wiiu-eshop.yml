@@ -1,0 +1,51 @@
+name: Build Wii U eShop (RPX + WUHB)
+
+on:
+  push:
+    branches:
+      - wiiu-eshop-build
+    paths:
+      - "wiiu-eshop/**"
+      - ".github/workflows/build-wiiu-eshop.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install devkitPro package manager
+        run: |
+          wget -q https://apt.devkitpro.org/install-devkitpro-pacman
+          chmod +x install-devkitpro-pacman
+          sudo ./install-devkitpro-pacman
+
+      - name: Install Wii U toolchain
+        run: |
+          sudo dkp-pacman -Syu --needed --noconfirm wiiu-dev
+
+      - name: Build RPX and WUHB
+        working-directory: wiiu-eshop
+        env:
+          DEVKITPRO: /opt/devkitpro
+          DEVKITPPC: /opt/devkitpro/devkitPPC
+        run: |
+          make clean
+          make
+          test -s eShop.rpx
+          test -s eShop.wuhb
+
+      - name: Upload compiled Wii U applications
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wii-U-eShop-Aroma
+          path: |
+            wiiu-eshop/eShop.rpx
+            wiiu-eshop/eShop.wuhb
+          if-no-files-found: error
+          retention-days: 30
