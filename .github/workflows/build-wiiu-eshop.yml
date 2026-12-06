@@ -15,25 +15,21 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      # Official devkitPro image for GameCube, Wii and Wii U development.
+      image: devkitpro/devkitppc:latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Install devkitPro package manager
+      - name: Confirm Wii U toolchain
         run: |
-          wget -q https://apt.devkitpro.org/install-devkitpro-pacman
-          chmod +x install-devkitpro-pacman
-          sudo ./install-devkitpro-pacman
-
-      - name: Install Wii U toolchain
-        run: |
-          sudo dkp-pacman -Syu --needed --noconfirm wiiu-dev
+          test -x "$DEVKITPPC/bin/powerpc-eabi-gcc"
+          test -f "$DEVKITPRO/wut/share/wut_rules"
+          command -v wuhbtool
 
       - name: Build RPX and WUHB
         working-directory: wiiu-eshop
-        env:
-          DEVKITPRO: /opt/devkitpro
-          DEVKITPPC: /opt/devkitpro/devkitPPC
         run: |
           make clean
           make
