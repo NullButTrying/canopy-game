@@ -1,1 +1,1046 @@
-{"qs":[{"o":[{"g":98,"keys":["sherlockholme","sherlockholme"],"name":"Sherlock Holmes"},{"g":90,"keys":["herculepoirot","herculepoirot"],"name":"Hercule Poirot"},{"g":87,"keys":["missmarple","missmarple"],"name":"Miss Marple"},{"g":8,"keys":["hannahglasse","hannahglasse"],"name":"Hannah Glasse"},{"g":6,"keys":["columbo","columbo"],"name":"Columbo"},{"g":52,"keys":["samspade","samspade"],"name":"Sam Spade"},{"g":44,"keys":["philipmarlowe","philipmarlowe"],"name":"Philip Marlowe"},{"g":36,"keys":["viwarshawski","viwarshawski","viwarshawski"],"name":"V.I. Warshawski"},{"g":15,"keys":["ellenripley","ripley"],"name":"Ellen Ripley"},{"g":21,"keys":["carsondrew","carsondrew"],"name":"Carson Drew"},{"g":9,"keys":["lupin","arsnelupin","lupin"],"name":"Lupin"},{"g":100,"keys":["inspectorjavert","javert"],"name":"Inspector Javert","top":1}],"q":"Name a fictional detective"},{"o":[{"g":95,"keys":["stevecarell","stevecarell","stevecarell"],"name":"Steve Carell"},{"g":89,"keys":["rainnwilson","rainnwilson"],"name":"Rainn Wilson"},{"g":88,"keys":["johnkrasinski","johnkrasinski"],"name":"John Krasinski"},{"g":55,"keys":["brianbaumgartner","brianbaumgartner"],"name":"Brian Baumgartner"},{"g":47,"keys":["jennafischer","jennafischer"],"name":"Jenna Fischer"},{"g":41,"keys":["angelakinsey","angelakinsey"],"name":"Angela Kinsey"},{"g":33,"keys":["oscarnunez","oscarnunez"],"name":"Oscar Nunez"},{"g":26,"keys":["phyllissmith","phyllissmith"],"name":"Phyllis Smith"},{"g":14,"keys":["rashidajone","rashidajone"],"name":"Rashida Jones"},{"g":9,"keys":["craigrobinson","craigrobinson"],"name":"Craig Robinson"},{"g":7,"keys":["bjnovak","bjnovak","bjnovak"],"name":"B.J. Novak"},{"g":100,"keys":["daviddenman","daviddenman"],"name":"David Denman","top":1}],"q":"Name an actor from The Office"},{"o":[{"g":97,"keys":["eleven","eleven","11"],"name":"Eleven"},{"g":91,"keys":["jimhopper","jimhopper","hopper"],"name":"Jim Hopper"},{"g":88,"keys":["dustinhenderson","dustinhenderson","dustin"],"name":"Dustin Henderson"},{"g":46,"keys":["maxmayfield","maxmayfield","max"],"name":"Max Mayfield"},{"g":40,"keys":["nancywheeler","nancywheeler"],"name":"Nancy Wheeler"},{"g":35,"keys":["willbyer","willbyer","will"],"name":"Will Byers"},{"g":29,"keys":["steveharrington","steveharrington","steve"],"name":"Steve Harrington"},{"g":18,"keys":["robinbuckley","robinbuckley","robin"],"name":"Robin Buckley"},{"g":14,"keys":["jonathanbyer","jonathanbyer","jonathan"],"name":"Jonathan Byers"},{"g":6,"keys":["mrswheeler","carolwheeler","mrswheeler"],"name":"Mrs. Wheeler"},{"g":8,"keys":["tommyh","tommyh","tommyh"],"name":"Tommy H."},{"g":100,"keys":["vecna","vecna"],"name":"Vecna","top":1}],"q":"Name a character from Stranger Things"},{"o":[{"g":100,"keys":["winstonchurchill","winstonchurchill","churchill"],"name":"Winston Churchill","top":1},{"g":92,"keys":["abrahamlincoln","abrahamlincoln","lincoln"],"name":"Abraham Lincoln"},{"g":88,"keys":["nelsonmandela","nelsonmandela","mandela"],"name":"Nelson Mandela"},{"g":63,"keys":["georgewbush","georgewbush","gwbush","georgebush"],"name":"George W. Bush"},{"g":51,"keys":["margaretthatcher","margaretthatcher","thatcher"],"name":"Margaret Thatcher"},{"g":45,"keys":["billclinton","billclinton","clinton"],"name":"Bill Clinton"},{"g":32,"keys":["josephstalin","josephstalin","stalin"],"name":"Joseph Stalin"},{"g":24,"keys":["hillaryclinton","hillaryclinton"],"name":"Hillary Clinton"},{"g":12,"keys":["patbuchanan","patbuchanan"],"name":"Pat Buchanan"},{"g":9,"keys":["michaeldukaki","michaeldukaki"],"name":"Michael Dukakis"},{"g":7,"keys":["rosapark","rosapark"],"name":"Rosa Parks"},{"g":99,"keys":["gideonfell","gideonfell"],"name":"Gideon Fell"}],"q":"Name someone who campaigned to lead"},{"o":[{"g":97,"keys":["moonlanding","moonlanding","apollo11"],"name":"Moon landing"},{"g":92,"keys":["falloftheberlinwall","falloftheberlinwall","berlinwallfall"],"name":"Fall of the Berlin Wall"},{"g":88,"keys":["worldwarii","worldwarii","wwii"],"name":"World War II"},{"g":60,"keys":["frenchrevolution","frenchrevolution"],"name":"French Revolution"},{"g":44,"keys":["renaissance","renaissance"],"name":"Renaissance"},{"g":33,"keys":["bostonteaparty","bostonteaparty"],"name":"Boston Tea Party"},{"g":27,"keys":["cubanmissilecrisi","cubanmissilecrisi","missilecrisi"],"name":"Cuban Missile Crisis"},{"g":19,"keys":["magnacartasigning","magnacarta","magnacartasigning"],"name":"Magna Carta signing"},{"g":13,"keys":["uscivilwar","uscivilwar","americancivilwar"],"name":"U.S. Civil War"},{"g":9,"keys":["treatyoftordesilla","treatyoftordesilla"],"name":"Treaty of Tordesillas"},{"g":6,"keys":["siegeofalesia","siegeofalesia","alesia"],"name":"Siege of Alesia"},{"g":100,"keys":["punicwar","punicwar","firstpunicwar","secondpunicwar"],"name":"Punic Wars","top":1}],"q":"Name a famous event from history"},{"o":[{"g":96,"keys":["blackhole","blackhole","blackhole"],"name":"Black hole"},{"g":92,"keys":["bigbang","bigbang"],"name":"Big Bang"},{"g":89,"keys":["neutronstar","neutronstar","neutronstar"],"name":"Neutron star"},{"g":55,"keys":["supernova","supernova","supernova"],"name":"Supernova"},{"g":45,"keys":["redshift","redshift"],"name":"Redshift"},{"g":37,"keys":["accretiondisk","accretiondisk","accretiondisk"],"name":"Accretion disk"},{"g":28,"keys":["habitablezone","habitablezone","habitablezone"],"name":"Habitable zone"},{"g":22,"keys":["tidallocking","tidallocking"],"name":"Tidal locking"},{"g":16,"keys":["cosmicmicrowavebackground","cosmicmicrowavebackground","cmb"],"name":"Cosmic microwave background"},{"g":12,"keys":["hubbleconstant","hubbleconstant"],"name":"Hubble constant"},{"g":8,"keys":["cepheidvariable","cepheidvariable","cepheidvariable"],"name":"Cepheid variable"},{"g":100,"keys":["zwickyasteroid","zwickyasteroid"],"name":"Zwicky asteroid","top":1}],"q":"Name a science concept in astronomy"},{"o":[{"g":100,"keys":["thehoundofthebaskerville","thehoundofthebaskerville"],"name":"The Hound of the Baskervilles","top":1},{"g":92,"keys":["murderontheorientexpres","murderontheorientexpres"],"name":"Murder on the Orient Express"},{"g":88,"keys":["themaltesefalcon","themaltesefalcon","maltesefalcon"],"name":"The Maltese Falcon"},{"g":55,"keys":["thebigsleep","thebigsleep"],"name":"The Big Sleep"},{"g":46,"keys":["gonegirl","gonegirl"],"name":"Gone Girl"},{"g":41,"keys":["thegirlwiththedragontattoo","thegirlwiththedragontattoo","dragontattoo"],"name":"The Girl with the Dragon Tattoo"},{"g":32,"keys":["andthentherewerenone","andthentherewerenone"],"name":"And Then There Were None"},{"g":27,"keys":["thenameoftherose","thenameoftherose"],"name":"The Name of the Rose"},{"g":18,"keys":["themoonstone","themoonstone"],"name":"The Moonstone"},{"g":11,"keys":["theabcmurder","theabcmurder","abcmurder"],"name":"The ABC Murders"},{"g":9,"keys":["therival","therival"],"name":"The Rivals"},{"g":99,"keys":["thehollowman","thehollowman"],"name":"The Hollow Man"}],"q":"Name a book with a detective plot"}],"day":"2026-12-06"}
+{
+  "qs": [
+    {
+      "o": [
+        {
+          "g": 98,
+          "keys": [
+            "sherlockholmes",
+            "sherlockholme"
+          ],
+          "name": "Sherlock Holmes"
+        },
+        {
+          "g": 90,
+          "keys": [
+            "herculepoirot"
+          ],
+          "name": "Hercule Poirot"
+        },
+        {
+          "g": 87,
+          "keys": [
+            "missmarple"
+          ],
+          "name": "Miss Marple"
+        },
+        {
+          "g": 6,
+          "keys": [
+            "columbo"
+          ],
+          "name": "Columbo"
+        },
+        {
+          "g": 52,
+          "keys": [
+            "samspade"
+          ],
+          "name": "Sam Spade"
+        },
+        {
+          "g": 44,
+          "keys": [
+            "philipmarlowe"
+          ],
+          "name": "Philip Marlowe"
+        },
+        {
+          "g": 36,
+          "keys": [
+            "viwarshawski"
+          ],
+          "name": "V.I. Warshawski"
+        },
+        {
+          "g": 15,
+          "keys": [
+            "ellenripley",
+            "ripley"
+          ],
+          "name": "Ellen Ripley"
+        },
+        {
+          "g": 21,
+          "keys": [
+            "carsondrew"
+          ],
+          "name": "Carson Drew"
+        },
+        {
+          "g": 9,
+          "keys": [
+            "lupin",
+            "arsnelupin"
+          ],
+          "name": "Lupin"
+        },
+        {
+          "g": 100,
+          "keys": [
+            "inspectorjavert",
+            "javert"
+          ],
+          "name": "Inspector Javert",
+          "top": 1
+        }
+      ],
+      "q": "Name a fictional detective"
+    },
+    {
+      "o": [
+        {
+          "name": "Steve Carell",
+          "keys": [
+            "stevecarell"
+          ],
+          "g": 8
+        },
+        {
+          "name": "Rainn Wilson",
+          "keys": [
+            "rainnwilson"
+          ],
+          "g": 10
+        },
+        {
+          "name": "John Krasinski",
+          "keys": [
+            "johnkrasinski"
+          ],
+          "g": 10
+        },
+        {
+          "name": "Jenna Fischer",
+          "keys": [
+            "jennafischer"
+          ],
+          "g": 10
+        },
+        {
+          "name": "Ed Helms",
+          "keys": [
+            "edhelms"
+          ],
+          "g": 12
+        },
+        {
+          "name": "Mindy Kaling",
+          "keys": [
+            "mindykaling"
+          ],
+          "g": 12
+        },
+        {
+          "name": "Angela Kinsey",
+          "keys": [
+            "angelakinsey"
+          ],
+          "g": 14
+        },
+        {
+          "name": "Leslie David Baker",
+          "keys": [
+            "lesliedavidbaker"
+          ],
+          "g": 16
+        },
+        {
+          "name": "Brian Baumgartner",
+          "keys": [
+            "brianbaumgartner"
+          ],
+          "g": 16
+        },
+        {
+          "name": "Oscar Nuñez",
+          "keys": [
+            "oscarnuez"
+          ],
+          "g": 16
+        },
+        {
+          "name": "Phyllis Smith",
+          "keys": [
+            "phyllissmith"
+          ],
+          "g": 16
+        },
+        {
+          "name": "Creed Bratton",
+          "keys": [
+            "creedbratton"
+          ],
+          "g": 18
+        },
+        {
+          "name": "Paul Lieberstein",
+          "keys": [
+            "paullieberstein"
+          ],
+          "g": 20
+        },
+        {
+          "name": "B.J. Novak",
+          "keys": [
+            "bjnovak"
+          ],
+          "g": 18
+        },
+        {
+          "name": "Melora Hardin",
+          "keys": [
+            "melorahardin"
+          ],
+          "g": 22
+        },
+        {
+          "name": "Craig Robinson",
+          "keys": [
+            "craigrobinson"
+          ],
+          "g": 18
+        },
+        {
+          "name": "Ellie Kemper",
+          "keys": [
+            "elliekemper"
+          ],
+          "g": 18
+        },
+        {
+          "name": "Kate Flannery",
+          "keys": [
+            "kateflannery"
+          ],
+          "g": 22
+        },
+        {
+          "name": "Rashida Jones",
+          "keys": [
+            "rashidajones"
+          ],
+          "g": 24
+        },
+        {
+          "name": "Amy Ryan",
+          "keys": [
+            "amyryan"
+          ],
+          "g": 24
+        },
+        {
+          "name": "Idris Elba",
+          "keys": [
+            "idriselba"
+          ],
+          "g": 28
+        },
+        {
+          "name": "James Spader",
+          "keys": [
+            "jamesspader"
+          ],
+          "g": 28
+        },
+        {
+          "name": "Zach Woods",
+          "keys": [
+            "zachwoods"
+          ],
+          "g": 30
+        },
+        {
+          "name": "David Denman",
+          "keys": [
+            "daviddenman"
+          ],
+          "g": 32
+        },
+        {
+          "name": "Andy Buckley",
+          "keys": [
+            "andybuckley"
+          ],
+          "g": 34
+        },
+        {
+          "name": "Kathy Bates",
+          "keys": [
+            "kathybates"
+          ],
+          "g": 35
+        },
+        {
+          "name": "Timothy Olyphant",
+          "keys": [
+            "timothyolyphant"
+          ],
+          "g": 35
+        },
+        {
+          "name": "Evan Peters",
+          "keys": [
+            "evanpeters"
+          ],
+          "g": 36
+        },
+        {
+          "name": "Clark Duke",
+          "keys": [
+            "clarkduke"
+          ],
+          "g": 40
+        },
+        {
+          "name": "David Koechner",
+          "keys": [
+            "davidkoechner"
+          ],
+          "g": 32
+        },
+        {
+          "name": "Hugh Dane",
+          "keys": [
+            "hughdane"
+          ],
+          "g": 48
+        },
+        {
+          "name": "Nancy Carell",
+          "keys": [
+            "nancycarell"
+          ],
+          "g": 42
+        },
+        {
+          "name": "Rob Riggle",
+          "keys": [
+            "robriggle"
+          ],
+          "g": 38
+        },
+        {
+          "name": "Christian Slater",
+          "keys": [
+            "christianslater"
+          ],
+          "g": 40
+        },
+        {
+          "name": "Ray Romano",
+          "keys": [
+            "rayromano"
+          ],
+          "g": 38
+        },
+        {
+          "name": "Jim Carrey",
+          "keys": [
+            "jimcarrey"
+          ],
+          "g": 38
+        },
+        {
+          "name": "Josh Groban",
+          "keys": [
+            "joshgroban"
+          ],
+          "g": 42
+        },
+        {
+          "name": "Jack Black",
+          "keys": [
+            "jackblack"
+          ],
+          "g": 40
+        },
+        {
+          "name": "Jessica Alba",
+          "keys": [
+            "jessicaalba"
+          ],
+          "g": 40
+        },
+        {
+          "name": "Wendi McLendon-Covey",
+          "keys": [
+            "wendimclendoncovey"
+          ],
+          "g": 45
+        },
+        {
+          "name": "Chris Diamantopoulos",
+          "keys": [
+            "chrisdiamantopoulos"
+          ],
+          "g": 48
+        },
+        {
+          "name": "Ameenah Kaplan",
+          "keys": [
+            "ameenahkaplan"
+          ],
+          "g": 55
+        },
+        {
+          "name": "Nora Kirkpatrick",
+          "keys": [
+            "norakirkpatrick"
+          ],
+          "g": 55
+        },
+        {
+          "name": "Linda Purl",
+          "keys": [
+            "lindapurl"
+          ],
+          "g": 50
+        },
+        {
+          "name": "Matt Jones",
+          "keys": [
+            "mattjones"
+          ],
+          "g": 48
+        }
+      ],
+      "q": "Name an actor from The Office"
+    },
+    {
+      "o": [
+        {
+          "g": 97,
+          "keys": [
+            "eleven",
+            "11"
+          ],
+          "name": "Eleven"
+        },
+        {
+          "g": 91,
+          "keys": [
+            "jimhopper",
+            "hopper"
+          ],
+          "name": "Jim Hopper"
+        },
+        {
+          "g": 88,
+          "keys": [
+            "dustinhenderson",
+            "dustin"
+          ],
+          "name": "Dustin Henderson"
+        },
+        {
+          "g": 46,
+          "keys": [
+            "maxmayfield",
+            "max"
+          ],
+          "name": "Max Mayfield"
+        },
+        {
+          "g": 40,
+          "keys": [
+            "nancywheeler"
+          ],
+          "name": "Nancy Wheeler"
+        },
+        {
+          "g": 35,
+          "keys": [
+            "willbyers",
+            "willbyer",
+            "will"
+          ],
+          "name": "Will Byers"
+        },
+        {
+          "g": 29,
+          "keys": [
+            "steveharrington",
+            "steve"
+          ],
+          "name": "Steve Harrington"
+        },
+        {
+          "g": 18,
+          "keys": [
+            "robinbuckley",
+            "robin"
+          ],
+          "name": "Robin Buckley"
+        },
+        {
+          "g": 14,
+          "keys": [
+            "jonathanbyers",
+            "jonathanbyer",
+            "jonathan"
+          ],
+          "name": "Jonathan Byers"
+        },
+        {
+          "g": 6,
+          "keys": [
+            "mrswheeler",
+            "carolwheeler"
+          ],
+          "name": "Mrs. Wheeler"
+        },
+        {
+          "g": 8,
+          "keys": [
+            "tommyh"
+          ],
+          "name": "Tommy H."
+        },
+        {
+          "g": 100,
+          "keys": [
+            "vecna"
+          ],
+          "name": "Vecna",
+          "top": 1
+        }
+      ],
+      "q": "Name a character from Stranger Things"
+    },
+    {
+      "o": [
+        {
+          "g": 100,
+          "keys": [
+            "winstonchurchill",
+            "churchill"
+          ],
+          "name": "Winston Churchill",
+          "top": 1
+        },
+        {
+          "g": 92,
+          "keys": [
+            "abrahamlincoln",
+            "lincoln"
+          ],
+          "name": "Abraham Lincoln"
+        },
+        {
+          "g": 88,
+          "keys": [
+            "nelsonmandela",
+            "mandela"
+          ],
+          "name": "Nelson Mandela"
+        },
+        {
+          "g": 63,
+          "keys": [
+            "georgewbush",
+            "gwbush",
+            "georgebush"
+          ],
+          "name": "George W. Bush"
+        },
+        {
+          "g": 51,
+          "keys": [
+            "margaretthatcher",
+            "thatcher"
+          ],
+          "name": "Margaret Thatcher"
+        },
+        {
+          "g": 45,
+          "keys": [
+            "billclinton",
+            "clinton"
+          ],
+          "name": "Bill Clinton"
+        },
+        {
+          "g": 24,
+          "keys": [
+            "hillaryclinton"
+          ],
+          "name": "Hillary Clinton"
+        },
+        {
+          "g": 12,
+          "keys": [
+            "patbuchanan"
+          ],
+          "name": "Pat Buchanan"
+        },
+        {
+          "g": 9,
+          "keys": [
+            "michaeldukakis",
+            "michaeldukaki"
+          ],
+          "name": "Michael Dukakis"
+        },
+        {
+          "name": "Bernie Sanders",
+          "keys": [
+            "berniesanders"
+          ],
+          "g": 12
+        },
+        {
+          "name": "Joe Biden",
+          "keys": [
+            "joebiden"
+          ],
+          "g": 15
+        },
+        {
+          "name": "Barack Obama",
+          "keys": [
+            "barackobama"
+          ],
+          "g": 12
+        },
+        {
+          "name": "Kamala Harris",
+          "keys": [
+            "kamalaharris"
+          ],
+          "g": 18
+        },
+        {
+          "name": "Theresa May",
+          "keys": [
+            "theresamay"
+          ],
+          "g": 18
+        },
+        {
+          "name": "Jeremy Corbyn",
+          "keys": [
+            "jeremycorbyn"
+          ],
+          "g": 22
+        },
+        {
+          "name": "Boris Johnson",
+          "keys": [
+            "borisjohnson"
+          ],
+          "g": 18
+        },
+        {
+          "name": "Keir Starmer",
+          "keys": [
+            "keirstarmer"
+          ],
+          "g": 24
+        },
+        {
+          "name": "Rishi Sunak",
+          "keys": [
+            "rishisunak"
+          ],
+          "g": 24
+        },
+        {
+          "name": "Emmanuel Macron",
+          "keys": [
+            "emmanuelmacron"
+          ],
+          "g": 18
+        },
+        {
+          "name": "Marine Le Pen",
+          "keys": [
+            "marinelepen"
+          ],
+          "g": 25
+        },
+        {
+          "name": "Jean-Luc Mélenchon",
+          "keys": [
+            "jeanlucmlenchon"
+          ],
+          "g": 30
+        },
+        {
+          "name": "Jacinda Ardern",
+          "keys": [
+            "jacindaardern"
+          ],
+          "g": 25
+        },
+        {
+          "name": "Scott Morrison",
+          "keys": [
+            "scottmorrison"
+          ],
+          "g": 28
+        },
+        {
+          "name": "Anthony Albanese",
+          "keys": [
+            "anthonyalbanese"
+          ],
+          "g": 28
+        },
+        {
+          "name": "Nikki Haley",
+          "keys": [
+            "nikkihaley"
+          ],
+          "g": 30
+        },
+        {
+          "name": "Ron DeSantis",
+          "keys": [
+            "rondesantis"
+          ],
+          "g": 28
+        },
+        {
+          "name": "Elizabeth Warren",
+          "keys": [
+            "elizabethwarren"
+          ],
+          "g": 30
+        },
+        {
+          "name": "Mitt Romney",
+          "keys": [
+            "mittromney"
+          ],
+          "g": 30
+        },
+        {
+          "name": "Gavin Newsom",
+          "keys": [
+            "gavinnewsom"
+          ],
+          "g": 35
+        },
+        {
+          "name": "Volodymyr Zelenskyy",
+          "keys": [
+            "volodymyrzelenskyy"
+          ],
+          "g": 25
+        }
+      ],
+      "q": "Name someone who campaigned to lead"
+    },
+    {
+      "o": [
+        {
+          "g": 97,
+          "keys": [
+            "moonlanding",
+            "apollo11"
+          ],
+          "name": "Moon landing"
+        },
+        {
+          "g": 92,
+          "keys": [
+            "falloftheberlinwall",
+            "berlinwallfall"
+          ],
+          "name": "Fall of the Berlin Wall"
+        },
+        {
+          "g": 88,
+          "keys": [
+            "worldwarii",
+            "wwii"
+          ],
+          "name": "World War II"
+        },
+        {
+          "g": 60,
+          "keys": [
+            "frenchrevolution"
+          ],
+          "name": "French Revolution"
+        },
+        {
+          "g": 44,
+          "keys": [
+            "renaissance"
+          ],
+          "name": "Renaissance"
+        },
+        {
+          "g": 33,
+          "keys": [
+            "bostonteaparty"
+          ],
+          "name": "Boston Tea Party"
+        },
+        {
+          "g": 27,
+          "keys": [
+            "cubanmissilecrisis",
+            "cubanmissilecrisi",
+            "missilecrisi"
+          ],
+          "name": "Cuban Missile Crisis"
+        },
+        {
+          "g": 19,
+          "keys": [
+            "magnacartasigning",
+            "magnacarta"
+          ],
+          "name": "Magna Carta signing"
+        },
+        {
+          "g": 13,
+          "keys": [
+            "uscivilwar",
+            "americancivilwar"
+          ],
+          "name": "U.S. Civil War"
+        },
+        {
+          "g": 9,
+          "keys": [
+            "treatyoftordesillas",
+            "treatyoftordesilla"
+          ],
+          "name": "Treaty of Tordesillas"
+        },
+        {
+          "g": 6,
+          "keys": [
+            "siegeofalesia",
+            "alesia"
+          ],
+          "name": "Siege of Alesia"
+        },
+        {
+          "g": 100,
+          "keys": [
+            "punicwars",
+            "punicwar",
+            "firstpunicwar",
+            "secondpunicwar"
+          ],
+          "name": "Punic Wars",
+          "top": 1
+        }
+      ],
+      "q": "Name a famous event from history"
+    },
+    {
+      "o": [
+        {
+          "g": 96,
+          "keys": [
+            "blackhole"
+          ],
+          "name": "Black hole"
+        },
+        {
+          "g": 92,
+          "keys": [
+            "bigbang"
+          ],
+          "name": "Big Bang"
+        },
+        {
+          "g": 89,
+          "keys": [
+            "neutronstar"
+          ],
+          "name": "Neutron star"
+        },
+        {
+          "g": 55,
+          "keys": [
+            "supernova"
+          ],
+          "name": "Supernova"
+        },
+        {
+          "g": 45,
+          "keys": [
+            "redshift"
+          ],
+          "name": "Redshift"
+        },
+        {
+          "g": 37,
+          "keys": [
+            "accretiondisk"
+          ],
+          "name": "Accretion disk"
+        },
+        {
+          "g": 28,
+          "keys": [
+            "habitablezone"
+          ],
+          "name": "Habitable zone"
+        },
+        {
+          "g": 22,
+          "keys": [
+            "tidallocking"
+          ],
+          "name": "Tidal locking"
+        },
+        {
+          "g": 16,
+          "keys": [
+            "cosmicmicrowavebackground",
+            "cmb"
+          ],
+          "name": "Cosmic microwave background"
+        },
+        {
+          "g": 12,
+          "keys": [
+            "hubbleconstant"
+          ],
+          "name": "Hubble constant"
+        },
+        {
+          "g": 8,
+          "keys": [
+            "cepheidvariable"
+          ],
+          "name": "Cepheid variable"
+        },
+        {
+          "name": "Gravitational lensing",
+          "keys": [
+            "gravitationallensing"
+          ],
+          "g": 42
+        },
+        {
+          "name": "Cosmic inflation",
+          "keys": [
+            "cosmicinflation"
+          ],
+          "g": 45
+        },
+        {
+          "name": "Oort cloud",
+          "keys": [
+            "oortcloud"
+          ],
+          "g": 30
+        },
+        {
+          "name": "Dark matter",
+          "keys": [
+            "darkmatter"
+          ],
+          "g": 18
+        },
+        {
+          "name": "Event horizon",
+          "keys": [
+            "eventhorizon"
+          ],
+          "g": 15
+        }
+      ],
+      "q": "Name a science concept in astronomy"
+    },
+    {
+      "o": [
+        {
+          "g": 100,
+          "keys": [
+            "thehoundofthebaskervilles",
+            "thehoundofthebaskerville"
+          ],
+          "name": "The Hound of the Baskervilles",
+          "top": 1
+        },
+        {
+          "g": 92,
+          "keys": [
+            "murderontheorientexpress",
+            "murderontheorientexpres"
+          ],
+          "name": "Murder on the Orient Express"
+        },
+        {
+          "g": 88,
+          "keys": [
+            "themaltesefalcon",
+            "maltesefalcon"
+          ],
+          "name": "The Maltese Falcon"
+        },
+        {
+          "g": 55,
+          "keys": [
+            "thebigsleep"
+          ],
+          "name": "The Big Sleep"
+        },
+        {
+          "g": 46,
+          "keys": [
+            "gonegirl"
+          ],
+          "name": "Gone Girl"
+        },
+        {
+          "g": 41,
+          "keys": [
+            "thegirlwiththedragontattoo",
+            "dragontattoo"
+          ],
+          "name": "The Girl with the Dragon Tattoo"
+        },
+        {
+          "g": 32,
+          "keys": [
+            "andthentherewerenone"
+          ],
+          "name": "And Then There Were None"
+        },
+        {
+          "g": 27,
+          "keys": [
+            "thenameoftherose"
+          ],
+          "name": "The Name of the Rose"
+        },
+        {
+          "g": 18,
+          "keys": [
+            "themoonstone"
+          ],
+          "name": "The Moonstone"
+        },
+        {
+          "g": 11,
+          "keys": [
+            "theabcmurders",
+            "theabcmurder",
+            "abcmurder"
+          ],
+          "name": "The ABC Murders"
+        },
+        {
+          "g": 99,
+          "keys": [
+            "thehollowman"
+          ],
+          "name": "The Hollow Man"
+        }
+      ],
+      "q": "Name a book with a detective plot"
+    }
+  ],
+  "day": "2026-12-06"
+}
