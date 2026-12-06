@@ -18,7 +18,7 @@ router.get("/daily", async ({ request }) => {
   const day = new Date().toISOString().slice(0, 10);
   const key = "canopy:daily:questions:" + day;
   const valid = value => Array.isArray(value) && value.length === 7 &&
-    value.every(item => item && typeof item.q === "string" && Array.isArray(item.o) && item.o.length >= 6 &&
+    value.every(item => item && typeof item.q === "string" && Array.isArray(item.o) && item.o.length >= 40 &&
       item.o.every(answer => answer && typeof answer.name === "string" && Array.isArray(answer.keys) && typeof answer.g === "number"));
   try {
     const saved = await me.puter.kv.get(key);
@@ -26,7 +26,7 @@ router.get("/daily", async ({ request }) => {
     const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
     const previous = await me.puter.kv.get("canopy:daily:questions:" + yesterday);
     const seen = valid(previous) ? previous.map(item => item.q).join("; ") : "none";
-    const prompt = `You write prompts for Canopy, a rarity trivia game. Write exactly 7 different open-ended prompts (3-9 words each) naming broad categories with many valid answers. Use specific pop culture, TV and film casts, fictional characters, musicians, historical figures, political candidates and campaigns, famous events, books, games, science and geography. Prefer prompts like Name an actor from The Office, Name a character from Stranger Things, Name someone who campaigned to lead a country, or Name a fictional detective. Never ask generic prompts about fruit, food, animals, colours, car brands, jobs, sports or household objects. Avoid current events, exact facts, and these recent prompts: ${seen}. For each prompt list 12 valid example answers (1-3 words) from obvious to extremely obscure. Give each answer a rarity r from 1 to 100. Include exactly one answer with r=100, at least two more above 85, and two below 10. Include alternate spellings or plurals in "a" when useful. Reply ONLY with JSON shaped like [{\"q\":\"Name a bird\",\"o\":[{\"n\":\"robin\",\"r\":4,\"a\":[\"robins\"]}]}].`;
+    const prompt = `You write prompts for Canopy, a rarity trivia game. Write exactly 7 different open-ended prompts (3-9 words each) naming broad categories with many valid answers. Use specific pop culture, TV and film casts, fictional characters, musicians, historical figures, political candidates and campaigns, famous events, books, games, science and geography. Prefer prompts like Name an actor from The Office, Name a character from Stranger Things, Name someone who campaigned to lead a country, or Name a fictional detective. Never ask generic prompts about fruit, food, animals, colours, car brands, jobs, sports or household objects. Avoid current events, exact facts, and these recent prompts: ${seen}. For each prompt list at least 60 valid, DISTINCT example answers (1-3 words) spanning main cast, recurring cast, guest performers and genuinely obscure but verifiable names. Never pad the list with guesses or people who do not fit. Give each answer a rarity r from 1 to 100. Rarity must be calibrated: headline stars and principal cast are usually 1-20, regular supporting cast 15-45, recurring/guest cast 30-70, and genuinely minor one-off performers 65-95. Never give a household-name lead such as Steve Carell a score above 20. A score of 95+ must be reserved for an exceptionally obscure but unquestionably valid answer. Include exactly one answer with r=100, at least two more above 85, and two below 10. Include alternate spellings or plurals in "a" when useful. Reply ONLY with JSON shaped like [{\"q\":\"Name a bird\",\"o\":[{\"n\":\"robin\",\"r\":4,\"a\":[\"robins\"]}]}].`;
     const used = await me.puter.kv.incr("canopy:ai:daily:" + day);
     if (used > DAILY_AI_LIMIT) return json({ error: "Canopy has reached its daily AI limit. Try again after midnight UTC." }, 429);
     const response = await me.puter.ai.chat(prompt + "\n\nReply with ONLY valid JSON, no markdown.", { model: AI_MODEL });
@@ -48,7 +48,7 @@ router.get("/daily", async ({ request }) => {
           g: Math.max(1, Math.min(99, Math.round(+answer.r) || 1)) };
       })
     }));
-    if (!parsed.every(item => item.q && item.o.length >= 6)) throw new Error("Puter returned an invalid daily prompt set.");
+    if (!parsed.every(item => item.q && item.o.length >= 40 && new Set(item.o.map(answer => answer.keys[0])).size >= 35)) throw new Error("Puter returned an invalid daily prompt set.");
     parsed.forEach(item => {
       const rarest = item.o.reduce((best, answer) => answer.g > best.g ? answer : best);
       rarest.g = 100;
