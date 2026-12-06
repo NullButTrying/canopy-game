@@ -1,0 +1,47 @@
+name: Build Wii U eShop (RPX + WUHB)
+
+on:
+  push:
+    branches:
+      - wiiu-eshop-build
+    paths:
+      - "wiiu-eshop/**"
+      - ".github/workflows/build-wiiu-eshop.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      # Official devkitPro image for GameCube, Wii and Wii U development.
+      image: devkitpro/devkitppc:latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Confirm Wii U toolchain
+        run: |
+          test -x "$DEVKITPPC/bin/powerpc-eabi-gcc"
+          test -f "$DEVKITPRO/wut/share/wut_rules"
+          command -v wuhbtool
+
+      - name: Build RPX and WUHB
+        working-directory: wiiu-eshop
+        run: |
+          make clean
+          make
+          test -s eShop.rpx
+          test -s eShop.wuhb
+
+      - name: Upload compiled Wii U applications
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wii-U-eShop-Aroma
+          path: |
+            wiiu-eshop/eShop.rpx
+            wiiu-eshop/eShop.wuhb
+          if-no-files-found: error
+          retention-days: 30
