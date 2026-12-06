@@ -41,4 +41,90 @@ function quizGame(){let q=[...questions].sort(()=>Math.random()-.5).slice(0,5),i
 $("search").addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll(".game").forEach(g=>g.style.display=g.dataset.title.toLowerCase().includes(q)?"flex":"none")});
 document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-nav]").forEach(x=>x.classList.remove("active"));b.classList.add("active");const n=b.dataset.nav;if(n==="store")shop();else if(n==="games")$("gameGrid").scrollIntoView({behavior:"smooth"});else if(n!=="dashboard")open('<h2>'+b.textContent.trim()+'</h2><p class="muted">This section is coming soon. Your arcade games are ready to play!</p><button id="sectionOk">Back to dashboard</button>'),$("sectionOk").onclick=close;else window.scrollTo({top:0,behavior:"smooth"})});
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}render();
-</script></body></html>
+</script>
+<!-- Canopy online platform layer. Configure arcade-config.js with your Supabase project URL and anon key. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="arcade-config.js"></script>
+<script>
+(()=>{
+ const cfg=window.CANOPY_CONFIG||{};
+ const ready=!!(window.supabase&&cfg.url&&cfg.anonKey&&!String(cfg.url).includes("YOUR_"));
+ let db=null,user=null;
+ const authButton=document.createElement("button");
+ authButton.id="accountBtn";authButton.className="gear";authButton.textContent="Sign in";
+ document.querySelector(".userbar").append(authButton);
+ const status=document.createElement("small");status.id="onlineStatus";status.className="muted";status.textContent=ready?"Connecting…":"Backend setup required";
+ document.querySelector(".userbar").prepend(status);
+ const overlay=document.createElement("div");overlay.className="modal";overlay.id="accountModal";
+ overlay.innerHTML='<div class="dialog"><button class="close" id="authClose">✕</button><h2 id="authTitle">Your Canopy account</h2><p class="muted" id="authInfo">Create an account to sync your coins, progress and leaderboard position across devices.</p><input id="authEmail" type="email" placeholder="Email address" autocomplete="email"><p><input id="authPassword" type="password" placeholder="Password (at least 8 characters)" autocomplete="current-password"></p><input id="authName" maxlength="18" placeholder="Player name (for sign up)"><p><button id="authSubmit">Sign in</button> <button class="secondary" id="authSwitch">Create account</button></p><p id="authMessage" class="muted"></p><button class="secondary" id="authOut" style="display:none">Sign out</button></div>';
+ document.body.append(overlay);
+ const msg=t=>document.getElementById("authMessage").textContent=t;
+ const modal=(open)=>overlay.classList.toggle("open",open);
+ let mode="signin";
+ document.getElementById("authClose").onclick=()=>modal(false);
+ authButton.onclick=()=>modal(true);
+ document.getElementById("authSwitch").onclick=()=>{mode=mode==="signin"?"signup":"signin";document.getElementById("authTitle").textContent=mode==="signin"?"Your Canopy account":"Create your Canopy account";document.getElementById("authSubmit").textContent=mode==="signin"?"Sign in":"Create account";document.getElementById("authSwitch").textContent=mode==="signin"?"Create account":"I already have an account";document.getElementById("authName").style.display=mode==="signup"?"block":"none";msg("")};
+ document.getElementById("authName").style.display="none";
+ document.getElementById("authOut").onclick=async()=>{if(db)await db.auth.signOut();location.reload()};
+ function setOnline(label){status.textContent=label}
+ async function loadProfile(){
+   if(!user)return;
+   const {data:profile,error}=await db.from("profiles").select("username,coins,games_played,wins,best_reaction_ms").eq("id",user.id).single();
+   if(error){setOnline("Account sync error");console.error(error);return}
+   data.name=profile.username||user.email.split("@")[0];data.coins=profile.coins;data.played=profile.games_played;data.wins=profile.wins;data.best=profile.best_reaction_ms;
+   localStorage.setItem("canopyArcade",JSON.stringify(data));render();document.getElementById("topName").textContent=data.name;setOnline("● Online");
+   await loadLeaderboard();
+ }
+ async function loadLeaderboard(){
+   const {data:rows,error}=await db.from("leaderboard").select("username,coins,wins").limit(5);
+   if(error){console.warn(error);return}
+   const list=document.getElementById("leaderList");
+   list.innerHTML=rows.length?rows.map((p,i)=>'<li><span class="place">'+(i+1)+'</span><span class="mini">'+(["🥇","🥈","🥉","🌿","🌱"][i])+'</span><span class="person">'+escapeHtml(p.username||"Player")+'</span><b class="pts">'+p.coins+' coins</b></li>').join(""):'<li>No players yet — be the first!</li>';
+   const label=document.querySelector(".leaderboard .badge");if(label)label.textContent="GLOBAL";
+ }
+ document.getElementById("authSubmit").onclick=async()=>{
+   if(!ready){msg("The database has not been configured yet. Follow SUPABASE-SETUP.md in the GitHub repository.");return}
+   const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
+   if(!email||password.length<8){msg("Enter a valid email and a password of at least 8 characters.");return}
+   msg("Please wait…");
+   const result=mode==="signup"?await db.auth.signUp({email,password,options:{data:{username:document.getElementById("authName").value.trim()||email.split("@")[0]}}}):await db.auth.signInWithPassword({email,password});
+   if(result.error){msg(result.error.message);return}
+   if(mode==="signup"&&!result.data.session){msg("Check your email to confirm your account, then sign in.");return}
+   user=result.data.user;await loadProfile();modal(false);
+ };
+ if(ready){
+   db=window.supabase.createClient(cfg.url,cfg.anonKey);
+   db.auth.getSession().then(async({data:s})=>{user=s.session?.user||null;if(user)await loadProfile();else setOnline("Guest mode")});
+   db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(user)loadProfile()});
+   authButton.textContent="Account";
+ }else{setOnline("Backend setup required");authButton.title="Set up the Supabase backend to enable accounts"}
+ // Use server-side atomic updates for signed-in accounts. Guest mode remains local until they sign in.
+ const oldAward=window.__canopyAwardPlaceholder;
+ // Replace the app's award function with a shared account update when online.
+ const originalAward=award;
+ window.award=async(coins,win=false)=>{
+   if(user&&db){
+     const {error}=await db.rpc("record_game_result",{p_coins:Math.max(0,Math.min(100,Math.floor(coins))),p_won:!!win,p_best_reaction_ms:data.best});
+     if(error){msg("Could not save result: "+error.message);return}
+     await loadProfile();
+   }else originalAward(coins,win);
+ };
+ // Make the leaderboard genuinely shared and claim daily rewards on the server.
+ const originalDaily=document.getElementById("dailyBtn").onclick;
+ document.getElementById("dailyBtn").onclick=async()=>{
+   if(!user||!db){originalDaily();return}
+   const {data:result,error}=await db.rpc("claim_daily_bonus");
+   if(error){open('<h2>Daily reward unavailable</h2><p>'+escapeHtml(error.message)+'</p>');return}
+   await loadProfile();open('<h2>🎁 Daily reward claimed!</h2><p>You earned <b class="coin">'+result.coins_awarded+' coins</b>.</p><p class="muted">Daily streak: '+result.streak+' days.</p><button id="dailyOk">Brilliant</button>');document.getElementById("dailyOk").onclick=close;
+ };
+ // Store items are attached to the authenticated profile, not a local-only device.
+ const oldShop=shop;
+ window.shop=async()=>{
+   oldShop();
+   if(!user||!db)return;
+   const buy=async(e)=>{const b=e.target.closest("[data-buy]");if(!b)return;e.stopImmediatePropagation();const {data:res,error}=await db.rpc("purchase_cosmetic",{p_item_id:b.dataset.buy});const out=document.getElementById("shopMsg");if(error){if(out)out.textContent=error.message;return}await loadProfile();if(out)out.textContent=res.message||"Purchased!"};
+   document.getElementById("dialogContent").addEventListener("click",buy,{once:false});
+ };
+})();
+</script>
+</body></html>
