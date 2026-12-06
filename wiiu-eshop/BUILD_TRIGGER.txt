@@ -1,0 +1,1 @@
+This file exists to trigger the Wii U build workflow after switching CI to the official devkitPro container image.
