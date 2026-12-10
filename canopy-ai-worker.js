@@ -2,6 +2,7 @@
 // AI usage and the daily counter belong to the Puter account that owns this worker.
 const windows = new Map();
 const DAILY_AI_LIMIT = 100;
+const DAILY_GENERATION_LIMIT = 1;
 const AI_MODEL = "gpt-5.4-nano";
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status,
@@ -27,8 +28,8 @@ router.get("/daily", async ({ request }) => {
     const previous = await me.puter.kv.get("canopy:daily:questions:" + yesterday);
     const seen = valid(previous) ? previous.map(item => item.q).join("; ") : "none";
     const prompt = `You write prompts for Canopy, a rarity trivia game. Write exactly 7 different open-ended prompts (3-9 words each) naming broad categories with many valid answers. Use specific pop culture, TV and film casts, fictional characters, musicians, historical figures, political candidates and campaigns, famous events, books, games, science and geography. Prefer prompts like Name an actor from The Office, Name a character from Stranger Things, Name someone who campaigned to lead a country, or Name a fictional detective. Never ask generic prompts about fruit, food, animals, colours, car brands, jobs, sports or household objects. Avoid current events, exact facts, and these recent prompts: ${seen}. For each prompt list at least 60 valid, DISTINCT example answers (1-3 words) spanning main cast, recurring cast, guest performers and genuinely obscure but verifiable names. Never pad the list with guesses or people who do not fit. Give each answer a rarity r from 1 to 100. Rarity must be calibrated: headline stars and principal cast are usually 1-20, regular supporting cast 15-45, recurring/guest cast 30-70, and genuinely minor one-off performers 65-95. Never give a household-name lead such as Steve Carell a score above 20. A score of 95+ must be reserved for an exceptionally obscure but unquestionably valid answer. Include exactly one answer with r=100, at least two more above 85, and two below 10. Include alternate spellings or plurals in "a" when useful. Reply ONLY with JSON shaped like [{\"q\":\"Name a bird\",\"o\":[{\"n\":\"robin\",\"r\":4,\"a\":[\"robins\"]}]}].`;
-    const used = await me.puter.kv.incr("canopy:ai:daily:" + day);
-    if (used > DAILY_AI_LIMIT) return json({ error: "Canopy has reached its daily AI limit. Try again after midnight UTC." }, 429);
+    const generationUsed = await me.puter.kv.incr("canopy:ai:daily-generation:" + day);
+    if (generationUsed > DAILY_GENERATION_LIMIT) return json({ error: "Daily question generation has already been attempted. Use the published or saved questions." }, 429);
     const response = await me.puter.ai.chat(prompt + "\n\nReply with ONLY valid JSON, no markdown.", { model: AI_MODEL });
     let content = typeof response === "string" ? response : response?.message?.content;
     if (Array.isArray(content)) content = content.map(part => part?.text || "").join("");
@@ -92,7 +93,7 @@ router.post("/", async ({ request }) => {
   // Atomic Puter KV counter: all players and browser tabs share this UTC-day limit.
   // Count attempts before calling AI so concurrent requests cannot overspend the cap.
   const day = new Date().toISOString().slice(0, 10);
-  const usageKey = "canopy:ai:daily:" + day;
+  const usageKey = "canopy:ai:scoring:" + day;
   let used;
   try {
     used = await me.puter.kv.incr(usageKey);
