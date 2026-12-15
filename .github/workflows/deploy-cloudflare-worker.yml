@@ -8,7 +8,7 @@ on:
       - ".github/workflows/deploy-cloudflare-worker.yml"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -23,6 +23,30 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4"
           command: deploy
+      - name: Point Canopy at the deployed Worker
+        env:
+          WORKER_URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          python - <<'PY'
+          import os, re
+          from pathlib import Path
+          url = os.environ.get("WORKER_URL", "").rstrip("/")
+          if not url.startswith("https://") or not url.endswith(".workers.dev"):
+              raise SystemExit("Cloudflare did not return a valid workers.dev URL.")
+          path = Path("index.html")
+          source = path.read_text()
+          updated, count = re.subn(r'const AI_ENDPOINT="[^"]+";', f'const AI_ENDPOINT="{url}/";', source, count=1)
+          if count != 1:
+              raise SystemExit("Could not find the Canopy AI endpoint setting in index.html.")
+          path.write_text(updated)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Connect Canopy to deployed Cloudflare AI worker"
+            git push origin main
+          fi
       - name: Show deployed endpoint
         if: success()
         run: |
