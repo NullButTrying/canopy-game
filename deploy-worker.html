@@ -3,66 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Deploy Canopy AI worker</title>
+<title>Deploy Canopy AI on Cloudflare</title>
 <style>
-body{font:16px/1.5 system-ui,sans-serif;max-width:680px;margin:48px auto;padding:0 18px;background:#07140f;color:#e9f5ee}
-h1{color:#5ef2ff}button{padding:12px 18px;border:0;background:#5ef2ff;color:#021019;font-weight:700;cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}
-#out{white-space:pre-wrap;background:#12251d;padding:14px;border:1px solid #24473a;margin-top:18px;overflow-wrap:anywhere}
+:root{color-scheme:dark}body{font:17px/1.55 system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;background:#061326;color:#e6f3ff}
+h1,h2{color:#5ef2ff}a{color:#5ef2ff}li{margin:9px 0}code{background:#102944;padding:3px 6px;border-radius:4px;overflow-wrap:anywhere}
+.card{border:2px solid #17466a;padding:18px;margin:20px 0;background:#091b32}
 </style>
 </head>
 <body>
-<h1>Canopy shared AI setup</h1>
-<p>This one-time step deploys the Canopy AI endpoint to your Puter account. AI requests from players will then use the worker owner's Puter account rather than asking each player to sign in.</p>
-<p>Sign in with the Puter account you want to pay for Canopy's AI usage. The worker code is read from this site and stored in your Puter account; no token is shown or copied into the game.</p>
-<button id="deploy" type="button">Sign in and deploy Canopy AI</button>
-<div id="out" role="status" aria-live="polite">Ready. Press the button to begin.</div>
-<script src="https://js.puter.com/v2/"></script>
-<script>
-const out = document.getElementById("out");
-const button = document.getElementById("deploy");
-button.addEventListener("click", async () => {
-  button.disabled = true;
-  try {
-    // Call signIn immediately in the click handler. Awaiting any other
-    // async work first can make Safari and other browsers block the popup.
-    out.textContent = "Opening Puter sign-in…";
-    await puter.auth.signIn();
-    out.textContent = "Reading worker source from this site…";
-    const response = await fetch(new URL("./canopy-ai-worker.js", location.href), { cache: "no-store" });
-    if (!response.ok) throw new Error("Could not load worker source (HTTP " + response.status + ").");
-    const source = await response.text();
-    if (!source.includes("me.puter.ai.chat")) throw new Error("The worker source is missing or not the expected Canopy worker.");
-
-    out.textContent = "Checking whether the worker already exists…";
-    const existing = await puter.workers.get("canopy-ai");
-    let workerUrl;
-    if (existing) {
-      if (!existing.file_path) throw new Error("Puter found the existing worker but did not return its source-file path.");
-      out.textContent = "Updating your existing Canopy AI worker…";
-      await puter.fs.write(existing.file_path, source);
-      workerUrl = existing.url;
-    } else {
-      out.textContent = "Saving worker source to your Puter account…";
-      await puter.fs.write("canopy-ai-worker.js", source);
-      out.textContent = "Creating the Canopy AI worker…";
-      const deployed = await puter.workers.create("canopy-ai", "canopy-ai-worker.js", { sandbox: false });
-      workerUrl = deployed.url;
-    }
-    if (!workerUrl) throw new Error("Puter deployed the worker but did not return its URL.");
-    out.textContent = "Waiting for Puter to publish the worker…";
-    await new Promise(resolve => setTimeout(resolve, 15000));
-    out.textContent = "Checking the deployed worker…";
-    const health = await puter.workers.exec(workerUrl.replace(/\/$/, "") + "/health", { cache: "no-store" });
-    const status = await health.json();
-    if (!health.ok || !status.ok) throw new Error("The worker is deployed, but its health check did not pass. Wait 30 seconds and press the button again.");
-    out.textContent = "Success — Canopy AI worker is live.\n\nEndpoint: " + workerUrl + "\n\nYou can safely close this page. The game is configured to use this endpoint. Refresh Canopy after deployment to use the shared AI account and its 100-request daily cap.";
-    button.textContent = "Worker deployed";
-  } catch (error) {
-    out.textContent = "Deployment failed: " + String(error?.message || error) + "\n\nYou can try again after fixing the issue above.";
-    button.disabled = false;
-  }
-});
-</script>
-</body>
-</html>
+<h1>Canopy AI — Cloudflare setup</h1>
+<p>Canopy's AI backend is being moved off Puter. The new worker uses Cloudflare Workers AI, so it no longer needs your Puter credits or Puter sign-in.</p>
+<div class="card">
+<h2>1. Create a Cloudflare API token</h2>
+<ol>
+<li>Open <a href="https://dash.cloudflare.com/profile/api-tokens">Cloudflare API Tokens</a>.</li>
+<li>Create a custom token with <strong>Workers Scripts: Edit</strong> and <strong>Account Settings: Read</strong> permissions for your account.</li>
+<li>Copy the token. Do not paste it into this page, GitHub code, or a chat.</li>
+</ol>
+</div>
+<div class="card">
+<h2>2. Add the two GitHub repository secrets</h2>
+<p>Open <a href="https://github.com/NullButTrying/canopy-game/settings/secrets/actions">Canopy repository Actions secrets</a> and add:</p>
+<ul><li><code>CLOUDFLARE_API_TOKEN</code> — the token you just created.</li><li><code>CLOUDFLARE_ACCOUNT_ID</code> — your Cloudflare account ID, shown on the Cloudflare dashboard overview.</li></ul>
+</div>
+<div class="card">
+<h2>3. Enable Workers AI</h2>
+<p>Open <a href="https://dash.cloudflare.com/?to=/:account/workers/ai">Workers AI</a> in the same Cloudflare account and enable it if prompted. The Worker expects an AI binding named <code>AI</code>; the repository's <code>wrangler.jsonc</code> configures it.</p>
+</div>
+<div class="card">
+<h2>4. Deploy</h2>
+<p>Open <a href="https://github.com/NullButTrying/canopy-game/actions/workflows/deploy-cloudflare-worker.yml">Deploy Canopy AI to Cloudflare</a>, choose <strong>Run workflow</strong>, and wait for the green check.</p>
+<p>The deployed endpoint will be <code>https://canopy-ai.YOUR-ACCOUNT-SUBDOMAIN.workers.dev</code>. Keep the account subdomain handy; Canopy's frontend will be pointed at the exact URL after the first deployment.</p>
+</div>
+<p><strong>Cost guard:</strong> the Worker limits each IP to 20 scoring calls per minute and caps each model response. Cloudflare Workers AI currently includes 10,000 Neurons per day on its Free plan; requests stop when the daily free allocation is exhausted. Check the <a href="https://developers.cloudflare.com/workers-ai/platform/pricing/">official pricing page</a> before enabling paid usage.</p>
+<p>Your game and its GitHub Pages hosting remain where they are. Do not redeploy the old Puter worker.</p>
+</body></html>
