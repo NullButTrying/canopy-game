@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "canopy-ai",
+  "main": "canopy-ai-worker.js",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": true,
+  "ai": {
+    "binding": "AI"
+  }
+}
